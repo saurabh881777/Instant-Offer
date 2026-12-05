@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="hi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INSTANT Offer — Smart QR Print Ads & Live Offer Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Top Running Offer Marquee Ticker */
+        .marquee-wrapper {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .marquee-content {
+            display: inline-flex;
+            animation: marquee-scroll 28s linear infinite;
+        }
+        .marquee-wrapper:hover .marquee-content {
+            animation-play-state: paused;
+        }
+        @keyframes marquee-scroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        /* Blinking Typewriter Cursor */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 0.8s infinite;
+            color: #f59e0b;
+            margin-left: 2px;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .offer-badge-pulse {
+            animation: pulse-border 2s infinite;
+        }
+        @keyframes pulse-border {
+            0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
+            70% { box-shadow: 0 0 0 12px rgba(245, 158, 11, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #4f46e5 0%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+    <!-- Top Live Running Offer Ticker Bar -->
+    <div class="bg-slate-950 text-white text-xs sm:text-sm py-2.5 border-b border-amber-500/30 marquee-wrapper relative z-50">
+        <div class="marquee-content items-center gap-8 font-medium">
+            <span class="inline-flex items-center gap-2">
+                <span class="bg-amber-500 text-slate-950 font-extrabold text-[11px] px-2 py-0.5 rounded uppercase">LIVE OFFER</span>
+                <span>☕ <strong>Chai & Code (भंवरकुआं):</strong> कप स्कैन करें और ₹100 OFF पाएं!</span>
+            </span>
+            <span class="text-slate-600">•</span>
+            <span class="inline-flex items-center gap-2">
+                <span class="bg-emerald-500 text-slate-950 font-extrabold text-[11px] px-2 py-0.5 rounded uppercase">NEW</span>
+                <span>📚 <strong>Apex IAS Academy (विजय नगर):</strong> ज़ेरॉक्स शीट कूपन से 3 दिन फ्री डेमो क्लास</span>
+            </span>
+            <span class="text-slate-600">•</span>
+            <span class="inline-flex items-center gap-2">
+                <span class="bg-indigo-500 text-white font-extrabold text-[11px] px-2 py-0.5 rounded uppercase">FOR BRANDS</span>
+                <span>🚀 <strong>Offer Booster Mode:</strong> अपनी कंपनी का ऑफर यहाँ टॉप पर चलाने के लिए अभी बुक करें!</span>
+            </span>
+            <span class="text-slate-600">•</span>
+            <!-- Duplicate content for seamless infinite loop -->
+            <span class="inline-flex items-center gap-2">
+                <span class="bg-amber-500 text-slate-950 font-extrabold text-[11px] px-2 py-0.5 rounded uppercase">LIVE OFFER</span>
+                <span>☕ <strong>Chai & Code (भंवरकुआं):</strong> कप स्कैन करें और ₹100 OFF पाएं!</span>
+            </span>
+            <span class="text-slate-600">•</span>
+            <span class="inline-flex items-center gap-2">
+                <span class="bg-emerald-500 text-slate-950 font-extrabold text-[11px] px-2 py-0.5 rounded uppercase">NEW</span>
+                <span>📚 <strong>Apex IAS Academy (विजय नगर):</strong> ज़ेरॉक्स शीट कूपन से 3 दिन फ्री डेमो क्लास</span>
+            </span>
+            <span class="text-slate-600">•</span>
+            <span class="inline-flex items-center gap-2">
+                <span class="bg-indigo-500 text-white font-extrabold text-[11px] px-2 py-0.5 rounded uppercase">FOR BRANDS</span>
+                <span>🚀 <strong>Offer Booster Mode:</strong> अपनी कंपनी का ऑफर यहाँ टॉप पर चलाने के लिए अभी बुक करें!</span>
+            </span>
+        </div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Brand Logo: INSTANT Offer -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 bg-gradient-to-br from-indigo-600 to-amber-500 rounded-xl flex items-center justify-center text-white font-extrabold text-xl shadow-md group-hover:scale-105 transition">
+                        ⚡
+                    </div>
+                    <div class="leading-none">
+                        <span class="text-xl font-extrabold tracking-tight text-slate-900">INSTANT <span class="text-amber-500">Offer</span></span>
+                        <span class="block text-[10px] font-bold text-slate-400 tracking-widest uppercase mt-0.5">Scan • Claim • Grow</span>
+                    </div>
+                </a>
+
+                <!-- Right Side Controls + Three-Line Hamburger Menu Button -->
+                <div class="flex items-center gap-2.5">
+                    <button onclick="openDemoModal()" class="hidden sm:inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3.5 py-2 rounded-xl transition">
+                        <span>📱 Live QR Demo</span>
+                    </button>
+                    <a href="#booking-section" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition">
+                        Ad बुक करें →
+                    </a>
+
+                    <!-- Three-Line Menu Button (Hamburger) -->
+                    <button onclick="toggleNavDrawer()" aria-label="Open All Pages Menu" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-200 transition flex flex-col justify-center items-center gap-1.5 w-11 h-11 shadow-sm">
+                        <span class="w-5 h-0.5 bg-slate-900 rounded-full block"></span>
+                        <span class="w-5 h-0.5 bg-slate-900 rounded-full block"></span>
+                        <span class="w-5 h-0.5 bg-slate-900 rounded-full block"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Slide-Out Right Side Navigation Drawer (All Pages Inside) -->
+    <div id="navDrawerBackdrop" onclick="toggleNavDrawer()" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm transition-opacity"></div>
+    <aside id="navSideDrawer" class="fixed top-0 right-0 z-50 h-full w-80 max-w-[85vw] bg-white shadow-2xl border-l border-slate-200 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between overflow-y-auto">
+        <div class="p-6">
+            <!-- Drawer Header -->
+            <div class="flex items-center justify-between pb-5 border-b border-slate-100">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-gradient-to-br from-indigo-600 to-amber-500 rounded-lg flex items-center justify-center text-white font-extrabold text-sm">
+                        ⚡
+                    </div>
+                    <span class="font-extrabold text-slate-900">INSTANT <span class="text-amber-500">Offer</span></span>
+                </div>
+                <button onclick="toggleNavDrawer()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-extrabold flex items-center justify-center">
+                    ✕
+                </button>
+            </div>
+
+            <!-- All Website Pages List -->
+            <div class="mt-5 space-y-1.5">
+                <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-3 mb-2">All Platform Pages</p>
+
+                <a href="index.html" onclick="toggleNavDrawer()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-indigo-50 text-indigo-700 font-extrabold text-sm">
+                    <span>🏠</span>
+                    <div>
+                        <span class="block leading-tight">Home & Ad Booking</span>
+                        <span class="text-[10px] font-medium text-indigo-500">Price Calculator & Order</span>
+                    </div>
+                </a>
+
+                <a href="offers.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-amber-50 text-slate-700 hover:text-amber-700 font-bold text-sm transition">
+                    <span>🎁</span>
+                    <div>
+                        <span class="block leading-tight">Live Offer Wall</span>
+                        <span class="text-[10px] font-medium text-slate-400">Active Deals & Coupons</span>
+                    </div>
+                </a>
+
+                <a href="claim.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-100 text-slate-700 font-bold text-sm transition">
+                    <span>📷</span>
+                    <div>
+                        <span class="block leading-tight">QR Coupon Claim & Scan</span>
+                        <span class="text-[10px] font-medium text-slate-400">Camera QR Scanner</span>
+                    </div>
+                </a>
+
+                <a href="client-dashboard.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-100 text-slate-700 font-bold text-sm transition">
+                    <span>📊</span>
+                    <div>
+                        <span class="block leading-tight">Client Analytics Portal</span>
+                        <span class="text-[10px] font-medium text-slate-400">Leads, ROI & GPS Proofs</span>
+                    </div>
+                </a>
+
+                <a href="verify.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-100 text-slate-700 font-bold text-sm transition">
+                    <span>🏪</span>
+                    <div>
+                        <span class="block leading-tight">Merchant Coupon Verify</span>
+                        <span class="text-[10px] font-medium text-slate-400">Store Cashier Terminal</span>
+                    </div>
+                </a>
+
+                <a href="partner.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-100 text-slate-700 font-bold text-sm transition">
+                    <span>🤝</span>
+                    <div>
+                        <span class="block leading-tight">Partner & Printer Join</span>
+                        <span class="text-[10px] font-medium text-slate-400">Free Cups, Autos & Press</span>
+                    </div>
+                </a>
+
+                <a href="pitch.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-100 text-slate-700 font-bold text-sm transition">
+                    <span>📑</span>
+                    <div>
+                        <span class="block leading-tight">Media Kit & Rate Card</span>
+                        <span class="text-[10px] font-medium text-slate-400">Packages & Comparison</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Drawer Footer: Login / Signup CTA -->
+        <div class="p-6 border-t border-slate-100 bg-slate-50">
+            <a href="auth.html" class="w-full flex items-center justify-center gap-2 bg-slate-900 hover:bg-indigo-600 text-white font-extrabold py-3 px-4 rounded-xl text-sm shadow transition">
+                <span>🔐 Login / Signup (All Roles)</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Hero Section with Animated Text & Live Physical Cup/QR Mockup -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-indigo-50/70 via-white to-slate-50 pt-12 pb-16 lg:pt-20 lg:pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Hero Content (7 Columns) -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-amber-100/90 border border-amber-300 text-amber-950 text-xs font-extrabold px-4 py-1.5 rounded-full mb-5 shadow-sm">
+                        <span>🔥 भारत का पहला Print + QR Offer नेटवर्क</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+                        आपका ब्रांड व ऑफर सीधे <br class="hidden sm:inline">
+                        <span id="animatedMediumText" class="gradient-text typing-cursor">चाय के कप पर</span>
+                    </h1>
+
+                    <p class="mt-5 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        <strong>INSTANT Offer</strong> आपके डिस्काउंट कूपन और विज्ञापन को रोज़मर्रा के सामानों पर प्रिंट करके आपके टारगेट इलाके में मुफ्त बांटता है। ग्राहक QR स्कैन करता है, यूनिक कूपन पाता है, और आपको मिलती हैं <strong>100% वेरिफाइड लीड्स</strong>।
+                    </p>
+
+                    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#booking-section" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-7 py-4 rounded-xl shadow-lg shadow-indigo-200 transition text-base text-center">
+                            अपना Ad कैंपेन बुक करें →
+                        </a>
+                        <button onclick="openDemoModal()" class="w-full sm:w-auto bg-white hover:bg-amber-50 text-slate-900 border-2 border-amber-400 font-extrabold px-7 py-4 rounded-xl transition text-base flex items-center justify-center gap-2 shadow-sm">
+                            <span>🎁 कूपन स्कैन डेमो देखें</span>
+                        </button>
+                    </div>
+
+                    <!-- Trust Stats -->
+                    <div class="mt-10 grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="text-2xl font-extrabold text-slate-900">₹0.70</p>
+                            <p class="text-xs text-slate-500 font-semibold">न्यूनतम प्रति प्रिंट</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-extrabold text-amber-600">3.5x</p>
+                            <p class="text-xs text-slate-500 font-semibold">ज़्यादा QR स्कैन रेट</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-extrabold text-indigo-600">100%</p>
+                            <p class="text-xs text-slate-500 font-semibold">Geo-Tag फोटो प्रूफ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Visual Preview Card (5 Columns) -->
+                <div class="lg:col-span-5">
+                    <div class="relative bg-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-2xl border border-slate-800">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                                Live Print + Digital Preview
+                            </span>
+                            <span class="text-xs text-slate-400">Indore Cluster</span>
+                        </div>
+
+                        <!-- Simulated Printed Tea Cup / Bag Card -->
+                        <div class="mt-6 bg-gradient-to-br from-amber-400 via-amber-500 to-orange-500 rounded-2xl p-5 text-slate-950 shadow-lg relative overflow-hidden">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <span class="bg-slate-950 text-amber-400 text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase">🎁 INSTANT OFFER BADGE</span>
+                                    <h3 class="text-xl font-extrabold mt-2">FLAT ₹100 OFF!</h3>
+                                    <p class="text-xs font-bold text-slate-900/90 mt-0.5">Chai & Code Cafe • भंवरकुआं</p>
+                                </div>
+                                <!-- Simulated QR Box -->
+                                <div onclick="openDemoModal()" class="cursor-pointer bg-white p-2 rounded-xl shadow-md text-center hover:scale-105 transition" title="स्कैन डेमो के लिए क्लिक करें">
+                                    <div class="w-14 h-14 bg-slate-900 rounded-lg flex items-center justify-center text-white text-[10px] font-extrabold leading-tight p-1">
+                                        SCAN QR<br>DEMO
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-950/15 flex justify-between items-center text-[11px] font-extrabold">
+                                <span>चाय के कप पर प्रिंटेड विज्ञापन</span>
+                                <button onclick="openDemoModal()" class="underline">अभी टेस्ट करें →</button>
+                            </div>
+                        </div>
+
+                        <!-- Live Activity Feed inside Hero Card -->
+                        <div class="mt-5 space-y-2.5 text-xs">
+                            <p class="text-slate-400 font-bold uppercase text-[11px]">लाइव कूपन एक्टिविटी (अभी-अभी):</p>
+                            <div class="bg-slate-800/80 rounded-xl p-3 flex items-center justify-between border border-slate-700/70">
+                                <span>👤 <strong>अमन शर्मा</strong> ने कप #402 से कूपन क्लेम किया</span>
+                                <span class="text-emerald-400 font-bold">2m ago</span>
+                            </div>
+                            <div class="bg-slate-800/80 rounded-xl p-3 flex items-center justify-between border border-slate-700/70">
+                                <span>📸 <strong>विजय नगर (25 दुकानें)</strong> कप सप्लाई प्रूफ अपलोड</span>
+                                <span class="text-indigo-400 font-bold">Verified</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Exclusive Section for Offer-Giving Companies (Special Visibility) -->
+    <section id="offer-wall" class="py-16 bg-gradient-to-r from-amber-50 via-orange-50/70 to-amber-50 border-y border-amber-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="inline-block bg-amber-500 text-white text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-2">
+                        Special Offer Visibility Zone
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                        ऑफर देने वाली कंपनियों के लिए प्रीमियम स्पॉटलाइट
+                    </h2>
+                    <p class="text-slate-600 mt-1 text-sm sm:text-base">
+                        यदि आप ग्राहकों को डिस्काउंट या फ्री कूपन दे रहे हैं, तो आपका विज्ञापन कप/बैग पर <strong>हाईलाइटेड गोल्डन बॉर्डर</strong> और हमारी वेबसाइट के <strong>Live Offer Wall</strong> पर दिखेगा।
+                    </p>
+                </div>
+                <button onclick="selectOfferMode()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-5 py-3 rounded-xl shadow-md shadow-amber-200 transition text-sm shrink-0">
+                    + अपना Offer Campaign लॉन्च करें
+                </button>
+            </div>
+
+            <!-- Live Offer Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Offer Card 1 -->
+                <div class="bg-white rounded-2xl p-6 border-2 border-amber-400 shadow-md relative offer-badge-pulse">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-lg">☕ Tea Cup QR Campaign</span>
+                        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-md">Active • भंवरकुआं</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">Chai & Code Cafe</h3>
+                    <p class="text-sm text-slate-600 mt-1">चाय के कप पर बना QR स्कैन करें और पहली कॉफी + सैंडविच पर <strong>₹100 का फ्लैट डिस्काउंट</strong> पाएं।</p>
+                    <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span class="font-semibold text-slate-500">412 कूपन क्लेम हो चुके</span>
+                        <button onclick="openDemoModal()" class="text-indigo-600 font-bold hover:underline">कूपन प्रिव्यू देखें →</button>
+                    </div>
+                </div>
+
+                <!-- Offer Card 2 -->
+                <div class="bg-white rounded-2xl p-6 border-2 border-amber-400 shadow-md relative">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-1 rounded-lg">📄 Xerox Cover Sheet</span>
+                        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-md">Active • विजय नगर</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">Apex IAS & MPPSC Academy</h3>
+                    <p class="text-sm text-slate-600 mt-1">नोट्स के कवर पेज का QR स्कैन करें और <strong>3 दिन की फ्री डेमो क्लास + ₹1,500 स्कॉलरशिप</strong> पाएं।</p>
+                    <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span class="font-semibold text-slate-500">289 छात्र लीड्स जनरेट</span>
+                        <button onclick="openDemoModal()" class="text-indigo-600 font-bold hover:underline">कूपन प्रिव्यू देखें →</button>
+                    </div>
+                </div>
+
+                <!-- Offer Card 3 -->
+                <div class="bg-white rounded-2xl p-6 border-2 border-amber-400 shadow-md relative">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-rose-100 text-rose-800 text-xs font-bold px-2.5 py-1 rounded-lg">🛍️ Grocery Paper Bag</span>
+                        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-md">Active • पलासिया</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">FitLife Unisex Gym</h3>
+                    <p class="text-sm text-slate-600 mt-1">सब्जी/किराना बैग का कूपन कोड दिखाएं और <strong>7-Day Free Trial + Diet Consultation</strong> पाएं।</p>
+                    <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span class="font-semibold text-slate-500">176 कूपन क्लेम हो चुके</span>
+                        <button onclick="openDemoModal()" class="text-indigo-600 font-bold hover:underline">कूपन प्रिव्यू देखें →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ad Space Catalog Grid -->
+    <section id="ad-spaces" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">रोज़मर्रा के हाई-इम्पैक्ट Ad Spaces चुनें</h2>
+            <p class="text-slate-600 mt-3">प्रिंटिंग + लोकल दुकानों/ठेलों पर मुफ्त वितरण + QR लीड ट्रैकिंग सब एक ही पैकेज में शामिल है।</p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap justify-center gap-2 mb-10" id="category-filters">
+            <button onclick="filterSpaces('all')" class="filter-btn active bg-indigo-600 text-white px-4 py-2 rounded-full text-sm font-bold transition">सभी स्पेस (6)</button>
+            <button onclick="filterSpaces('daily')" class="filter-btn bg-white text-slate-700 border border-slate-200 hover:border-indigo-300 px-4 py-2 rounded-full text-sm font-semibold transition">चाय और पैकेजिंग</button>
+            <button onclick="filterSpaces('student')" class="filter-btn bg-white text-slate-700 border border-slate-200 hover:border-indigo-300 px-4 py-2 rounded-full text-sm font-semibold transition">स्टूडेंट और कोचिंग</button>
+            <button onclick="filterSpaces('transit')" class="filter-btn bg-white text-slate-700 border border-slate-200 hover:border-indigo-300 px-4 py-2 rounded-full text-sm font-semibold transition">ऑटो और सोसाइटी</button>
+        </div>
+
+        <!-- Cards Container (Populated by JS) -->
+        <div id="spaces-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-16 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <h2 class="text-3xl font-extrabold">सिर्फ 4 स्टेप्स में आपका विज्ञापन ग्राहकों के हाथ में</h2>
+                <p class="text-slate-400 mt-2 text-sm sm:text-base">बिना किसी प्रिंटर या दुकानदार से मोलभाव किए ऑनलाइन कैंपेन लॉन्च करें।</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-slate-800/70 border border-slate-700 p-6 rounded-2xl">
+                    <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center font-extrabold text-lg mb-4">1</div>
+                    <h3 class="font-bold text-lg">Space और इलाका चुनें</h3>
+                    <p class="text-slate-400 text-sm mt-2">चाय के कप, पेपर बैग या ऑटो हुड चुनें और अपना टारगेट क्लस्टर (जैसे भंवरकुआं) लॉक करें।</p>
+                </div>
+                <div class="bg-slate-800/70 border border-slate-700 p-6 rounded-2xl">
+                    <div class="w-10 h-10 bg-amber-500 rounded-xl flex items-center justify-center font-extrabold text-lg mb-4">2</div>
+                    <h3 class="font-bold text-lg">Offer & QR सेट करें</h3>
+                    <p class="text-slate-400 text-sm mt-2">अपना लोगो अपलोड करें और चाहें तो "Offer Booster" चुनें ताकि ग्राहक QR स्कैन करके कूपन पा सकें।</p>
+                </div>
+                <div class="bg-slate-800/70 border border-slate-700 p-6 rounded-2xl">
+                    <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center font-extrabold text-lg mb-4">3</div>
+                    <h3 class="font-bold text-lg">Bulk प्रिंट और सप्लाई</h3>
+                    <p class="text-slate-400 text-sm mt-2">हम हाई-क्वालिटी प्रिंटिंग करके उस इलाके की चाय दुकानों, ठेलों और सोसाइटी में सप्लाई करते हैं।</p>
+                </div>
+                <div class="bg-slate-800/70 border border-slate-700 p-6 rounded-2xl">
+                    <div class="w-10 h-10 bg-emerald-500 rounded-xl flex items-center justify-center font-extrabold text-lg mb-4">4</div>
+                    <h3 class="font-bold text-lg">Live Leads & Proof देखें</h3>
+                    <p class="text-slate-400 text-sm mt-2">डैशबोर्ड पर जियो-टैग फोटो प्रूफ और स्कैन करने वाले ग्राहकों के नाम व नंबर लाइव देखें।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Ad-Space Booking & Price Calculator Form -->
+    <section id="booking-section" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+                
+                <!-- Left Form Area (7 Columns) -->
+                <div class="lg:col-span-7 p-6 sm:p-10">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Instant Campaign Builder</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">अपना Ad-Space ऑर्डर बुक करें</h2>
+                    <p class="text-slate-500 text-sm mt-1">नीचे दिए गए विकल्प चुनें और तुरंत कुल लागत व संभावित इंप्रेशन देखें।</p>
+
+                    <form id="adBookingForm" class="mt-8 space-y-6">
+                        <!-- Step 1: Select Ad Medium -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">1. विज्ञापन का माध्यम चुनें (Ad Medium)</label>
+                            <select id="spaceSelect" onchange="calculateEstimate()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-800 focus:border-indigo-600 focus:bg-white focus:outline-none">
+                                <option value="tea_cup" data-rate="0.85" data-min="5000" data-step="1000" data-unit="कप">☕ चाय के पेपर कप (150ml) — ₹0.85 / कप</option>
+                                <option value="xerox_sheet" data-rate="0.70" data-min="5000" data-step="1000" data-unit="शीट">📄 फोटोकॉपी/ज़ेरॉक्स कवर शीट — ₹0.70 / शीट</option>
+                                <option value="paper_bag" data-rate="2.80" data-min="2000" data-step="500" data-unit="बैग">🛍️ किराना/सब्जी पेपर कैरी बैग — ₹2.80 / बैग</option>
+                                <option value="auto_hood" data-rate="850" data-min="10" data-step="5" data-unit="ऑटो (1 माह)">🛺 ऑटो रिक्शा सीट-बैक/हुड — ₹850 / ऑटो</option>
+                                <option value="lift_poster" data-rate="750" data-min="10" data-step="5" data-unit="लिफ्ट (1 माह)">🏢 अपार्टमेंट लिफ्ट पोस्टर फ्रेम — ₹750 / लिफ्ट</option>
+                                <option value="thela_banner" data-rate="800" data-min="10" data-step="5" data-unit="ठेला (1 माह)">🍲 फूड कार्ट (ठेला) फ्रंट बैनर + एप्रन — ₹800 / ठेला</option>
+                            </select>
+                        </div>
+
+                        <!-- Step 2: Quantity & Location Cluster -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-2">2. मात्रा (Quantity: <span id="unitLabel" class="text-indigo-600">कप</span>)</label>
+                                <input type="number" id="quantityInput" value="5000" min="5000" step="1000" oninput="calculateEstimate()" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-slate-900 focus:border-indigo-600 focus:outline-none">
+                                <p class="text-xs text-slate-400 mt-1">न्यूनतम ऑर्डर: <span id="minQtyHint">5,000</span></p>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-2">3. टारगेट इलाका (Location Cluster)</label>
+                                <select id="locationSelect" onchange="calculateEstimate()" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-800 focus:border-indigo-600 focus:outline-none">
+                                    <option value="भंवरकुआं (Students & Coaching Hub)">भंवरकुआं (Students & Coaching Hub)</option>
+                                    <option value="विजय नगर (IT, Corporate & Cafes)">विजय नगर (IT, Corporate & Cafes)</option>
+                                    <option value="पलासिया & गीता भवन (Youth & Retail)">पलासिया & गीता भवन (Youth & Retail)</option>
+                                    <option value="राजवाड़ा & सराफा (High Market Footfall)">राजवाड़ा & सराफा (High Market Footfall)</option>
+                                    <option value="निपानिया & बायपास (Premium Societies)">निपानिया & बायपास (Premium Societies)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Special Offer Visibility Toggle -->
+                        <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4">
+                            <label class="flex items-start gap-3 cursor-pointer">
+                                <input type="checkbox" id="offerBoostCheckbox" onchange="toggleOfferFields(); calculateEstimate();" class="mt-1 w-5 h-5 accent-amber-600 rounded">
+                                <div>
+                                    <span class="font-extrabold text-slate-900 text-sm sm:text-base flex items-center gap-2">
+                                        🎁 "Offer Booster Visibility" जोड़ें (+25% प्रीमियम विज़िबिलिटी)
+                                    </span>
+                                    <p class="text-xs text-slate-600 mt-0.5">
+                                        आपके प्रिंट पर <strong>"SCAN & WIN OFFER"</strong> का चमकदार बैज लगेगा, यूनिक कूपन जनरेटर QR बनेगा, और आपकी कंपनी हमारी वेबसाइट के <strong>Live Offer Wall</strong> पर टॉप पर दिखेगी।
+                                    </p>
+                                </div>
+                            </label>
+
+                            <!-- Conditional Offer Details Input -->
+                            <div id="offerDetailsBox" class="hidden mt-4 pt-4 border-t border-amber-200 space-y-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-amber-900 mb-1">ग्राहकों को क्या ऑफर/डिस्काउंट दे रहे हैं?</label>
+                                    <input type="text" id="offerText" placeholder="उदा: इस QR को स्कैन करें और ₹100 ऑफ या फ्री डेमो क्लास पाएं" class="w-full rounded-lg border border-amber-300 bg-white px-3 py-2 text-sm focus:outline-none focus:border-amber-500">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Company Contact Details & File Upload -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-1">कंपनी / ब्रांड का नाम *</label>
+                                <input type="text" id="brandName" required placeholder="उदा: Sharma Coaching / Chai Cafe" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-indigo-600 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-1">व्हाट्सएप नंबर *</label>
+                                <input type="tel" id="phoneInput" required pattern="[0-9]{10}" placeholder="10-अंकों का मोबाइल नंबर" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-indigo-600 focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1">ब्रांड लोगो या Ad डिज़ाइन अपलोड करें (वैकल्पिक)</label>
+                            <div class="flex items-center justify-between border border-dashed border-slate-300 rounded-xl p-3 bg-slate-50">
+                                <input type="file" id="designFile" accept="image/*,.pdf" class="text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-indigo-100 file:text-indigo-700 hover:file:bg-indigo-200">
+                                <span class="text-xs text-slate-400 hidden sm:inline">डिज़ाइन नहीं है? हमारी टीम फ्री में बनाएगी</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold py-4 rounded-xl shadow-lg shadow-indigo-200 transition text-base">
+                            कैंपेन बुक करें और पेमेंट लिंक पाएं →
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right Live Summary & Invoice Card (5 Columns) -->
+                <div class="lg:col-span-5 bg-slate-900 text-white p-6 sm:p-10 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Live Campaign Summary</span>
+                            <span class="bg-emerald-500/20 text-emerald-400 text-xs font-bold px-2.5 py-1 rounded-full">Print + Distribution Included</span>
+                        </div>
+
+                        <div class="mt-6 space-y-4 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">चुना गया माध्यम:</span>
+                                <span id="summaryMedium" class="font-bold text-right">चाय के पेपर कप (150ml)</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">टारगेट लोकेशन:</span>
+                                <span id="summaryLocation" class="font-bold text-right text-indigo-300">भंवरकुआं</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">कुल मात्रा:</span>
+                                <span id="summaryQty" class="font-bold">5,000 कप</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">प्रिंटिंग + वितरण शुल्क:</span>
+                                <span id="summaryBaseCost" class="font-bold">₹4,250</span>
+                            </div>
+                            <div id="summaryOfferRow" class="hidden flex justify-between text-amber-400">
+                                <span>🎁 Offer Booster + Live Wall:</span>
+                                <span id="summaryOfferCost" class="font-bold">+ ₹1,063</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-6 border-t border-slate-800">
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-slate-300 font-semibold">कुल अनुमानित बजट:</span>
+                                <span id="summaryTotal" class="text-3xl font-extrabold text-white">₹4,250</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1">*डिज़ाइन प्रूफ अप्रूवल के बाद केवल 70% एडवांस देय</p>
+                        </div>
+
+                        <!-- Included Features Box -->
+                        <div class="mt-8 bg-slate-800/80 rounded-2xl p-4 space-y-2.5 text-xs text-slate-300">
+                            <p class="font-bold text-white text-sm mb-1">इस पैकेज में क्या-क्या मुफ्त मिलेगा:</p>
+                            <div class="flex items-center gap-2">
+                                <span class="text-emerald-400">✔</span>
+                                <span>कस्टमाइज्ड Dynamic QR कोड और लीड ट्रैकिंग डैशबोर्ड</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-emerald-400">✔</span>
+                                <span>दुकानों/ठेलों पर वितरण की Geo-Tagged फोटो रिपोर्ट</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-emerald-400">✔</span>
+                                <span>अनुमानित पहुंच: <strong id="summaryReach" class="text-white">15,000+ लोग</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-4 border-t border-slate-800 text-xs text-slate-400 flex items-center justify-between">
+                        <span>सहायता चाहिए? कॉल/व्हाट्सएप:</span>
+                        <span class="font-bold text-white">+91 98260-XXXXX</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Confirmation Modal -->
+    <div id="confirmationModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl">
+            <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl font-bold mb-4">
+                ✓
+            </div>
+            <h3 class="text-2xl font-extrabold text-slate-900">ऑर्डर रिक्वेस्ट प्राप्त हुई!</h3>
+            <p class="text-sm text-slate-600 mt-2" id="modalMessage">
+                धन्यवाद! आपकी कैंपेन ID जनरेट हो गई है। हमारी डिज़ाइन टीम 30 मिनट के भीतर व्हाट्सएप पर प्रिव्यू भेजेगी।
+            </p>
+            <div class="bg-slate-50 rounded-xl p-4 mt-4 text-left text-xs space-y-1.5 border border-slate-200" id="modalDetails"></div>
+            <button onclick="closeModal('confirmationModal')" class="mt-6 w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl transition">
+                ठीक है, डैशबोर्ड पर जाएं
+            </button>
+        </div>
+    </div>
+
+    <!-- Interactive QR Coupon Demo Modal -->
+    <div id="demoModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border-2 border-amber-400">
+            <span class="bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1 rounded-full">Live Customer View (QR Scan)</span>
+            <h3 class="text-xl font-extrabold text-slate-900 mt-3">🎁 ₹100 OFF कूपन अनलॉक!</h3>
+            <p class="text-xs text-slate-500 mt-1">जब कोई ग्राहक चाय का कप स्कैन करेगा, तो उसे ऐसा पेज दिखेगा:</p>
+            
+            <div class="mt-4 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-left space-y-3">
+                <div>
+                    <label class="text-xs font-bold text-slate-700">आपका नाम</label>
+                    <input type="text" id="demoCustName" value="राहुल वर्मा" class="w-full mt-1 px-3 py-2 text-sm border rounded-lg">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-slate-700">व्हाट्सएप नंबर</label>
+                    <input type="tel" id="demoCustPhone" value="9876543210" class="w-full mt-1 px-3 py-2 text-sm border rounded-lg">
+                </div>
+                <button onclick="generateDemoCoupon()" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-extrabold py-2.5 rounded-xl text-sm transition">
+                    Generate My Unique Coupon
+                </button>
+            </div>
+
+            <div id="demoCouponResult" class="hidden mt-4 bg-emerald-50 border border-emerald-300 rounded-xl p-3">
+                <p class="text-xs text-emerald-800 font-semibold">आपका यूनिक कूपन कोड तैयार है:</p>
+                <p id="generatedCodeText" class="text-xl font-extrabold text-emerald-700 tracking-widest mt-1">IND-8492</p>
+                <p class="text-[11px] text-slate-500 mt-1">यह लीड तुरंत कंपनी के डैशबोर्ड में सेव हो गई है!</p>
+            </div>
+
+            <button onclick="closeModal('demoModal')" class="mt-4 text-xs font-bold text-slate-400 hover:text-slate-700">बंद करें ✕</button>
+        </div>
+    </div>
+
+    <!-- Comprehensive Multi-Column Footer -->
+    <footer class="bg-slate-950 text-slate-300 border-t border-slate-800 pt-14 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800/80">
+                
+                <!-- Column 1: Brand & Mission -->
+                <div class="space-y-4">
+                    <a href="index.html" class="flex items-center gap-2.5">
+                        <div class="w-10 h-10 bg-gradient-to-br from-indigo-600 to-amber-500 rounded-xl flex items-center justify-center text-white font-extrabold text-xl shadow-md">
+                            ⚡
+                        </div>
+                        <div class="leading-none">
+                            <span class="text-xl font-extrabold tracking-tight text-white">INSTANT <span class="text-amber-500">Offer</span></span>
+                            <span class="block text-[10px] font-bold text-slate-400 tracking-widest uppercase mt-0.5">Scan • Claim • Grow</span>
+                        </div>
+                    </a>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                        भारत का पहला हाइपर-लोकल Print + QR Offer नेटवर्क। हम आपके ब्रांड और डिस्काउंट कूपन को रोज़मर्रा की चीज़ों पर प्रिंट करके सीधे आपके ग्राहकों के हाथ में पहुंचाते हैं।
+                    </p>
+                    <div class="flex items-center gap-2 pt-1">
+                        <span class="inline-flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] font-bold px-3 py-1 rounded-full">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            Active in Indore, MP
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Column 2: Quick Explore Links -->
+                <div>
+                    <h4 class="text-white font-extrabold text-sm uppercase tracking-wider mb-4">Explore Platform</h4>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-slate-400">
+                        <li><a href="index.html#ad-spaces" class="hover:text-amber-400 transition">☕ Ad Spaces & Pricing</a></li>
+                        <li><a href="offers.html" class="hover:text-amber-400 transition">🎁 Live Offer Wall (Deals)</a></li>
+                        <li><a href="claim.html" class="hover:text-amber-400 transition">📷 Scan QR & Claim Coupon</a></li>
+                        <li><a href="pitch.html" class="hover:text-amber-400 transition">📑 Brand Media Kit & Rate Card</a></li>
+                        <li><a href="auth.html" class="hover:text-amber-400 transition">🔐 Login / Create Account</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: For Businesses & Partners -->
+                <div>
+                    <h4 class="text-white font-extrabold text-sm uppercase tracking-wider mb-4">Business & Partners</h4>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-slate-400">
+                        <li><a href="index.html#booking-section" class="hover:text-indigo-400 transition">🚀 Book an Ad Campaign</a></li>
+                        <li><a href="client-dashboard.html" class="hover:text-indigo-400 transition">📊 Client ROI & Leads Portal</a></li>
+                        <li><a href="verify.html" class="hover:text-indigo-400 transition">🏪 Merchant Coupon Verify</a></li>
+                        <li><a href="partner.html" class="hover:text-indigo-400 transition">🤝 Join as Tea Shop / Auto Partner</a></li>
+                        <li><a href="partner.html" class="hover:text-indigo-400 transition">🖨️ Register Printing Press</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Contact & Support -->
+                <div>
+                    <h4 class="text-white font-extrabold text-sm uppercase tracking-wider mb-4">Contact & Support</h4>
+                    <ul class="space-y-3 text-xs sm:text-sm text-slate-400">
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-amber-400">📍</span>
+                            <span>Bhawarkua & Vijay Nagar Hub, Indore, Madhya Pradesh 452001</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-emerald-400">📞</span>
+                            <span>+91 98260-XXXXX (Mon–Sat, 10 AM – 7 PM)</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-indigo-400">✉️</span>
+                            <span>support@instantoffer.in</span>
+                        </li>
+                    </ul>
+                    <div class="mt-5">
+                        <a href="index.html#booking-section" class="inline-block w-full text-center bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs py-2.5 px-4 rounded-xl transition shadow">
+                            Launch Campaign Today →
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Copyright Bar -->
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+                <p>© 2026 <strong class="text-slate-300">INSTANT Offer Technologies</strong>. All rights reserved.</p>
+                <div class="flex items-center gap-5">
+                    <a href="pitch.html" class="hover:text-slate-300 transition">Rate Card</a>
+                    <a href="offers.html" class="hover:text-slate-300 transition">Active Coupons</a>
+                    <a href="auth.html" class="hover:text-slate-300 transition">Partner Login</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript Logic -->
+    <script>
+        // Typewriter Text Animation for Hero Section
+        const animatedPhrases = [
+            "चाय के कप पर ☕",
+            "ज़ेरॉक्स नोट्स कवर पर 📄",
+            "सब्जी व किराना बैग पर 🛍️",
+            "ऑटो रिक्शा और लिफ्ट में 🛺",
+            "फूड स्टॉल और ठेलों पर 🍲"
+        ];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function typeEffect() {
+            const target = document.getElementById("animatedMediumText");
+            if (!target) return;
+            const currentPhrase = animatedPhrases[phraseIndex];
+
+            if (isDeleting) {
+                target.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                target.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let speed = isDeleting ? 45 : 95;
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                speed = 1800; // Pause at full word
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % animatedPhrases.length;
+                speed = 350;
+            }
+
+            setTimeout(typeEffect, speed);
+        }
+
+        // Start typewriter animation
+        typeEffect();
+
+        // Ad Space Catalog Data
+        const adSpacesData = [
+            {
+                id: 'tea_cup',
+                category: 'daily',
+                badge: 'सबसे लोकप्रिय',
+                title: 'चाय के पेपर कप (150ml)',
+                price: '₹0.85 / कप',
+                moq: 'Min: 5,000 कप',
+                desc: 'भंवरकुआं और विजय नगर की 50+ चाय की दुकानों पर सप्लाई। हर ग्राहक 5-7 मिनट तक कप हाथ में रखकर देखता है।',
+                reach: '1 कप = 2-3 व्यूज़'
+            },
+            {
+                id: 'xerox_sheet',
+                category: 'student',
+                badge: 'Coaching & EdTech बेस्ट',
+                title: 'फोटोकॉपी / ज़ेरॉक्स कवर शीट',
+                price: '₹0.70 / शीट',
+                moq: 'Min: 5,000 शीट',
+                desc: 'कॉलेज और कोचिंग के नोट्स के सबसे ऊपर लगने वाला पेज। छात्रों के बैग और कमरे में महीनों तक रहता है।',
+                reach: '100% स्टूडेंट ऑडियंस'
+            },
+            {
+                id: 'paper_bag',
+                category: 'daily',
+                badge: 'High Family Reach',
+                title: 'किराना व सब्जी पेपर कैरी बैग',
+                price: '₹2.80 / बैग',
+                moq: 'Min: 2,000 बैग',
+                desc: 'सीधे परिवारों की रसोई तक पहुँच। ऑफर कूपन के साथ सबसे ज्यादा रिडेम्पशन रेट।',
+                reach: '1 बैग = 4 परिवार सदस्य'
+            },
+            {
+                id: 'auto_hood',
+                category: 'transit',
+                badge: 'Moving Billboard',
+                title: 'ऑटो रिक्शा सीट-बैक व हुड',
+                price: '₹850 / ऑटो (1 माह)',
+                moq: 'Min: 10 ऑटो',
+                desc: 'सवारी की आँखों के बिल्कुल सामने और ट्रैफिक में पीछे चलने वालों के लिए 30 दिनों तक लगातार विज़िबिलिटी।',
+                reach: '30,000+ मासिक व्यूज़'
+            },
+            {
+                id: 'lift_poster',
+                category: 'transit',
+                badge: 'Premium Residential',
+                title: 'अपार्टमेंट लिफ्ट पोस्टर फ्रेम',
+                price: '₹750 / लिफ्ट (1 माह)',
+                moq: 'Min: 10 लिफ्ट',
+                desc: 'प्रीमियम सोसाइटी के निवासी दिन में 4-5 बार लिफ्ट में 30 सेकंड तक आपका विज्ञापन और QR देखते हैं।',
+                reach: 'Zero Ad-Skip Zone'
+            },
+            {
+                id: 'thela_banner',
+                category: 'daily',
+                badge: 'Street Food Hotspot',
+                title: 'फूड कार्ट (ठेला) बैनर + एप्रन',
+                price: '₹800 / ठेला (1 माह)',
+                moq: 'Min: 10 ठेले',
+                desc: 'पोहा, समोसा और चाट के व्यस्त ठेलों के फ्रंट पैनल और वेंडर एप्रन पर हाई-इम्पैक्ट ब्रांडिंग।',
+                reach: '25,000+ लोकल फुटफॉल'
+            }
+        ];
+
+        // Render Ad Space Cards
+        function renderSpaces(filter = 'all') {
+            const grid = document.getElementById('spaces-grid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all' 
+                ? adSpacesData 
+                : adSpacesData.filter(item => item.category === filter);
+
+            filtered.forEach(space => {
+                const card = `
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md hover:border-indigo-300 transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="text-xs font-bold bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-lg">${space.badge}</span>
+                                <span class="text-xs font-semibold text-slate-400">${space.moq}</span>
+                            </div>
+                            <h3 class="text-xl font-extrabold text-slate-900">${space.title}</h3>
+                            <p class="text-2xl font-extrabold text-indigo-600 mt-2">${space.price}</p>
+                            <p class="text-sm text-slate-600 mt-3 leading-relaxed">${space.desc}</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs font-bold text-slate-500">📊 ${space.reach}</span>
+                            <button onclick="quickSelectSpace('${space.id}')" class="text-sm font-bold text-indigo-600 hover:text-indigo-800">
+                                Select करें →
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += card;
+            });
+        }
+
+        // Category Filter Handler
+        function filterSpaces(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white');
+                btn.classList.add('bg-white', 'text-slate-700');
+            });
+            event.target.classList.remove('bg-white', 'text-slate-700');
+            event.target.classList.add('bg-indigo-600', 'text-white');
+            renderSpaces(category);
+        }
+
+        // Quick Select from Card to Booking Form
+        function quickSelectSpace(spaceId) {
+            const select = document.getElementById('spaceSelect');
+            select.value = spaceId;
+            updateMinQuantity();
+            calculateEstimate();
+            document.getElementById('booking-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Select Offer Mode directly from Offer Wall
+        function selectOfferMode() {
+            const checkbox = document.getElementById('offerBoostCheckbox');
+            checkbox.checked = true;
+            toggleOfferFields();
+            calculateEstimate();
+            document.getElementById('booking-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Toggle Offer Description Box
+        function toggleOfferFields() {
+            const isChecked = document.getElementById('offerBoostCheckbox').checked;
+            const box = document.getElementById('offerDetailsBox');
+            if (isChecked) {
+                box.classList.remove('hidden');
+            } else {
+                box.classList.add('hidden');
+            }
+        }
+
+        // Update Minimum Quantity based on Selected Medium
+        function updateMinQuantity() {
+            const select = document.getElementById('spaceSelect');
+            const selectedOption = select.options[select.selectedIndex];
+            const minQty = parseInt(selectedOption.getAttribute('data-min'));
+            const step = parseInt(selectedOption.getAttribute('data-step'));
+            const unit = selectedOption.getAttribute('data-unit');
+
+            const qtyInput = document.getElementById('quantityInput');
+            qtyInput.min = minQty;
+            qtyInput.step = step;
+            qtyInput.value = minQty;
+
+            document.getElementById('unitLabel').innerText = unit;
+            document.getElementById('minQtyHint').innerText = minQty.toLocaleString('en-IN') + ' ' + unit;
+        }
+
+        // Listen for medium change to reset min qty
+        document.getElementById('spaceSelect').addEventListener('change', () => {
+            updateMinQuantity();
+            calculateEstimate();
+        });
+
+        // Live Pricing & Reach Calculator
+        function calculateEstimate() {
+            const select = document.getElementById('spaceSelect');
+            const selectedOption = select.options[select.selectedIndex];
+            const rate = parseFloat(selectedOption.getAttribute('data-rate'));
+            const unit = selectedOption.getAttribute('data-unit');
+            const qty = parseInt(document.getElementById('quantityInput').value) || 0;
+            const isOffer = document.getElementById('offerBoostCheckbox').checked;
+            const location = document.getElementById('locationSelect').value;
+
+            const baseCost = Math.round(rate * qty);
+            const offerCost = isOffer ? Math.round(baseCost * 0.25) : 0;
+            const totalCost = baseCost + offerCost;
+
+            document.getElementById('summaryMedium').innerText = selectedOption.text.split('—')[0].trim();
+            document.getElementById('summaryLocation').innerText = location.split('(')[0].trim();
+            document.getElementById('summaryQty').innerText = qty.toLocaleString('en-IN') + ' ' + unit;
+            document.getElementById('summaryBaseCost').innerText = '₹' + baseCost.toLocaleString('en-IN');
+
+            const offerRow = document.getElementById('summaryOfferRow');
+            if (isOffer) {
+                offerRow.classList.remove('hidden');
+                document.getElementById('summaryOfferCost').innerText = '+ ₹' + offerCost.toLocaleString('en-IN');
+            } else {
+                offerRow.classList.add('hidden');
+            }
+
+            document.getElementById('summaryTotal').innerText = '₹' + totalCost.toLocaleString('en-IN');
+            const reach = qty >= 1000 ? (qty * 3).toLocaleString('en-IN') + '+ लोग' : (qty * 2500).toLocaleString('en-IN') + '+ लोग';
+            document.getElementById('summaryReach').innerText = reach;
+        }
+
+        // Form Submission Handler (Saves Campaign in MySQL & Generates Unique PIN)
+        document.getElementById('adBookingForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const brand = document.getElementById('brandName').value.trim();
+            const phone = document.getElementById('phoneInput').value.trim();
+            const totalText = document.getElementById('summaryTotal').innerText;
+            const totalNumeric = parseFloat(totalText.replace(/[^0-9.]/g, '')) || 0;
+            const medium = document.getElementById('summaryMedium').innerText;
+            const location = document.getElementById('summaryLocation').innerText;
+            const qty = parseInt(document.getElementById('quantityInput').value) || 5000;
+            const isOffer = document.getElementById('offerBoostCheckbox').checked;
+            const offerHeadline = document.getElementById('offerText').value.trim();
+
+            let campaignId = '#CMP-' + Math.floor(100 + Math.random() * 900);
+            let uniquePin = String(Math.floor(1000 + Math.random() * 9000));
+
+            try {
+                const res = await fetch('/api/campaigns', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        brand_name: brand,
+                        phone: phone,
+                        ad_medium: medium,
+                        quantity: qty,
+                        location_cluster: location,
+                        is_offer_boost: isOffer,
+                        offer_headline: offerHeadline,
+                        total_amount: totalNumeric
+                    })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    campaignId = data.campaign_code;
+                    uniquePin = data.access_pin;
+                }
+            } catch (err) {
+                // Save locally if server is not running yet
+                const localPins = JSON.parse(localStorage.getItem('instant_offer_campaign_pins') || '{}');
+                localPins[campaignId] = { pin: uniquePin, brand: brand };
+                localStorage.setItem('instant_offer_campaign_pins', JSON.stringify(localPins));
+            }
+
+            document.getElementById('modalDetails').innerHTML = `
+                <p><strong>Campaign ID:</strong> <span class="text-indigo-600 font-extrabold">${campaignId}</span></p>
+                <p><strong>Your Unique Dashboard PIN:</strong> <span class="bg-amber-100 text-amber-900 font-mono font-extrabold px-2 py-0.5 rounded">${uniquePin}</span> (इसे संभाल कर रखें)</p>
+                <p><strong>ब्रांड:</strong> ${brand} (${phone})</p>
+                <p><strong>माध्यम:</strong> ${medium}</p>
+                <p><strong>Offer Booster:</strong> ${isOffer ? '✅ सक्रिय (Live Offer Wall पर लिस्टेड)' : '❌ सामान्य ब्रांडिंग'}</p>
+                <p><strong>कुल पैकेज राशि:</strong> ${totalText}</p>
+            `;
+
+            document.getElementById('confirmationModal').classList.remove('hidden');
+        });
+
+        // Demo QR Coupon Modal Functions
+        function openDemoModal() {
+            document.getElementById('demoModal').classList.remove('hidden');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        function generateDemoCoupon() {
+            const randomNum = Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('generatedCodeText').innerText = 'IND-' + randomNum;
+            document.getElementById('demoCouponResult').classList.remove('hidden');
+        }
+
+        // Right Side Three-Line Menu Drawer Toggle
+        function toggleNavDrawer() {
+            const drawer = document.getElementById('navSideDrawer');
+            const backdrop = document.getElementById('navDrawerBackdrop');
+            const isClosed = drawer.classList.contains('translate-x-full');
+
+            if (isClosed) {
+                backdrop.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                drawer.classList.add('translate-x-full');
+                backdrop.classList.add('hidden');
+            }
+        }
+
+        // Initialize Page
+        renderSpaces('all');
+        calculateEstimate();
+    </script>
+</body>
+</html>

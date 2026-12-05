@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Analytics Dashboard — INSTANT Offer | Campaign ROI & Leads</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; transition: background-color 0.3s, color 0.3s; }
+        .bar-animate {
+            transition: height 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased">
+
+    <!-- Security PIN Gate Overlay (Protects Client Data & Leads) -->
+    <div id="securityGateOverlay" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-sm w-full p-7 shadow-2xl border-2 border-indigo-500 text-center">
+            <div class="w-14 h-14 bg-indigo-600/15 text-indigo-600 dark:text-indigo-400 rounded-2xl flex items-center justify-center mx-auto text-2xl font-extrabold mb-3">
+                🔐
+            </div>
+            <span class="text-[10px] font-extrabold uppercase tracking-widest bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 px-3 py-1 rounded-full">
+                End-to-End Protected Client Portal
+            </span>
+            <h2 class="text-xl font-extrabold mt-3" data-i18n="lockTitle">Client Dashboard Access</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="lockSub">
+                अपना Campaign ID और बुकिंग के समय मिला यूनिक 4-Digit PIN दर्ज करें
+            </p>
+
+            <form onsubmit="unlockDashboard(event)" class="mt-5 space-y-3 text-left">
+                <div>
+                    <label class="block text-[11px] font-extrabold text-slate-500 uppercase mb-1">Registered Campaign ID</label>
+                    <input type="text" id="authCampId" placeholder="Ex: #CMP-104" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-extrabold uppercase focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-extrabold text-slate-500 uppercase mb-1">Unique 4-Digit Security PIN</label>
+                    <input type="password" id="authPinInput" maxlength="4" required placeholder="••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-center text-lg font-extrabold tracking-[0.5em] focus:border-indigo-600 focus:outline-none">
+                </div>
+                <p id="pinErrorMsg" class="hidden text-xs font-bold text-rose-500 text-center">❌ अमान्य Campaign ID या Security PIN!</p>
+                <button type="submit" id="unlockSubmitBtn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold py-3 rounded-xl shadow-lg transition text-xs sm:text-sm">
+                    🔓 Verify from Database & Unlock →
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Brand Logo -->
+                <a href="index.html" class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 bg-gradient-to-br from-indigo-600 to-amber-500 rounded-xl flex items-center justify-center text-white font-extrabold text-xl shadow-md">
+                        ⚡
+                    </div>
+                    <div class="leading-none">
+                        <span class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">INSTANT <span class="text-amber-500">Offer</span></span>
+                        <span class="block text-[10px] font-bold text-slate-400 tracking-widest uppercase mt-0.5">Client Portal • Page 04</span>
+                    </div>
+                </a>
+
+                <!-- Campaign Selector & Controls -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <select id="campaignSwitcher" onchange="switchCampaignData()" class="hidden md:block bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-extrabold px-3 py-2 rounded-xl focus:outline-none">
+                        <option value="chai">☕ Chai & Code Cafe (#CMP-104)</option>
+                        <option value="apex">📚 Apex IAS Academy (#CMP-109)</option>
+                    </select>
+
+                    <!-- Hinglish / English Toggle -->
+                    <button onclick="toggleLanguage()" id="langToggleBtn" class="bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold px-3 py-2 rounded-xl transition">
+                        🌐 Hinglish
+                    </button>
+
+                    <!-- Dark / Light Mode Toggle -->
+                    <button onclick="toggleTheme()" id="themeToggleBtn" class="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-2 rounded-xl text-sm hover:scale-105 transition">
+                        🌙
+                    </button>
+
+                    <!-- Lock Session Button -->
+                    <button onclick="lockDashboard()" class="bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400 text-xs font-extrabold px-3 py-2 rounded-xl hover:bg-rose-100 transition" title="Lock Dashboard">
+                        🔒 Lock
+                    </button>
+
+                    <a href="index.html#booking-section" class="hidden sm:inline-block bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold px-3.5 py-2.5 rounded-xl shadow-sm transition">
+                        + New Campaign
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+        <!-- Top Welcome & Campaign Status Header -->
+        <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-6 border border-indigo-500/20">
+            <div>
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                    <span class="bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-extrabold px-3 py-0.5 rounded-full flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        LIVE & DISTRIBUTED
+                    </span>
+                    <span class="bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
+                        🛡️ SSL & Lead Privacy Protected
+                    </span>
+                    <span class="text-xs font-bold text-slate-400" id="campIdText">Campaign ID: #CMP-104</span>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold" id="campBrandTitle">Chai & Code Cafe — Indore</h1>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1" id="campSubtitle">
+                    10,000 Printed Tea Cups • Bhawarkua & Vijay Nagar Cluster • Offer Booster Active
+                </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+                <button onclick="downloadLeadsCSV()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold px-5 py-3 rounded-2xl shadow-lg transition text-xs sm:text-sm flex items-center gap-2">
+                    📥 <span data-i18n="exportBtn">Download Leads (CSV / Excel)</span>
+                </button>
+                <a href="verify.html" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-4 py-3 rounded-2xl text-xs sm:text-sm transition">
+                    🔐 Cashier Verify Link →
+                </a>
+            </div>
+        </div>
+
+        <!-- 4 Key ROI Metrics Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase" data-i18n="stat1Title">Units Distributed</span>
+                    <span class="text-lg">☕</span>
+                </div>
+                <p class="text-3xl font-extrabold mt-2" id="statUnits">8,450 <span class="text-xs font-bold text-slate-400">/ 10k</span></p>
+                <p class="text-xs font-bold text-emerald-600 dark:text-emerald-400 mt-1">✔ 42 Shops Covered</p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase" data-i18n="stat2Title">Total QR Scans</span>
+                    <span class="text-lg">📱</span>
+                </div>
+                <p class="text-3xl font-extrabold mt-2 text-indigo-600 dark:text-indigo-400" id="statScans">1,284</p>
+                <p class="text-xs font-bold text-emerald-600 dark:text-emerald-400 mt-1">↑ 15.2% Scan Rate</p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase" data-i18n="stat3Title">Verified Leads</span>
+                    <span class="text-lg">🎟️</span>
+                </div>
+                <p class="text-3xl font-extrabold mt-2 text-amber-500" id="statLeads">412</p>
+                <p class="text-xs font-bold text-slate-500 dark:text-slate-400 mt-1">Cost/Lead: <strong class="text-slate-800 dark:text-white">₹25.7</strong></p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase" data-i18n="stat4Title">Coupons Redeemed</span>
+                    <span class="text-lg">💰</span>
+                </div>
+                <p class="text-3xl font-extrabold mt-2 text-emerald-600 dark:text-emerald-400" id="statRedeemed">168</p>
+                <p class="text-xs font-bold text-emerald-600 dark:text-emerald-400 mt-1">40.7% Store Walk-in</p>
+            </div>
+        </div>
+
+        <!-- Middle Section: Area Performance Chart + Geo-Tagged Distribution Proofs -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Left: Area-Wise Scan Performance (5 Columns) -->
+            <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-extrabold uppercase text-indigo-600 dark:text-indigo-400">Hyper-Local Insights</span>
+                    <h2 class="text-xl font-extrabold mt-1" data-i18n="chartTitle">किस Area से सबसे ज़्यादा Scans आए?</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="chartSub">हर इलाके के Batch QR का लाइव परफॉर्मेंस डेटा:</p>
+
+                    <!-- Visual Horizontal Progress Bars -->
+                    <div class="mt-6 space-y-5" id="areaBreakdownList">
+                        <div>
+                            <div class="flex justify-between text-xs font-extrabold mb-1.5">
+                                <span>📍 Bhawarkua Main Square (18 Tea Stalls)</span>
+                                <span class="text-indigo-600 dark:text-indigo-400">540 Scans (42%)</span>
+                            </div>
+                            <div class="w-full bg-slate-100 dark:bg-slate-800 h-3 rounded-full overflow-hidden">
+                                <div class="bg-indigo-600 h-full rounded-full" style="width: 84%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-extrabold mb-1.5">
+                                <span>📍 Bholaram Ustad Marg (12 Tea Stalls)</span>
+                                <span class="text-amber-500">410 Scans (32%)</span>
+                            </div>
+                            <div class="w-full bg-slate-100 dark:bg-slate-800 h-3 rounded-full overflow-hidden">
+                                <div class="bg-amber-500 h-full rounded-full" style="width: 68%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-extrabold mb-1.5">
+                                <span>📍 Vijay Nagar IT Gate (12 Tea Stalls)</span>
+                                <span class="text-emerald-500">334 Scans (26%)</span>
+                            </div>
+                            <div class="w-full bg-slate-100 dark:bg-slate-800 h-3 rounded-full overflow-hidden">
+                                <div class="bg-emerald-500 h-full rounded-full" style="width: 52%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-100 dark:border-indigo-900 text-xs">
+                    <p class="font-extrabold text-indigo-900 dark:text-indigo-300">💡 AI Growth Recommendation:</p>
+                    <p class="text-slate-600 dark:text-slate-300 mt-1" data-i18n="aiTip">
+                        Bhawarkua से सबसे ज़्यादा 40.7% कस्टमर दुकान पर आ रहे हैं। अगले बैच में 5,000 अतिरिक्त कप इस ज़ोन में बढ़ाने से ROI 2x हो सकता है।
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right: Geo-Tagged Photo Proofs of Distribution (7 Columns) -->
+            <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="flex flex-wrap justify-between items-center gap-2 mb-5">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase text-emerald-600 dark:text-emerald-400">100% Transparency</span>
+                        <h2 class="text-xl font-extrabold mt-0.5" data-i18n="proofTitle">Geo-Tagged Photo Proofs (वितरण सबूत)</h2>
+                    </div>
+                    <span class="text-xs font-bold bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 px-3 py-1 rounded-full">
+                        ✔ GPS & Timestamp Verified
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <!-- Proof Card 1 -->
+                    <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60">
+                        <div class="h-36 bg-gradient-to-br from-amber-500/20 to-indigo-500/20 flex flex-col items-center justify-center p-4 text-center relative">
+                            <span class="text-4xl">☕📦</span>
+                            <span class="text-[11px] font-extrabold mt-2 text-slate-700 dark:text-slate-200">500 Cups Delivered</span>
+                            <span class="absolute bottom-2 left-2 bg-slate-950/80 text-white text-[9px] font-bold px-2 py-0.5 rounded">
+                                📍 22.6926° N, 75.8676° E
+                            </span>
+                        </div>
+                        <div class="p-3 text-xs">
+                            <p class="font-extrabold">Sharma Ji Tea Stall</p>
+                            <p class="text-slate-500 dark:text-slate-400 text-[11px]">Bhawarkua • Today, 09:15 AM</p>
+                        </div>
+                    </div>
+
+                    <!-- Proof Card 2 -->
+                    <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60">
+                        <div class="h-36 bg-gradient-to-br from-emerald-500/20 to-teal-500/20 flex flex-col items-center justify-center p-4 text-center relative">
+                            <span class="text-4xl">🏪☕</span>
+                            <span class="text-[11px] font-extrabold mt-2 text-slate-700 dark:text-slate-200">400 Cups Delivered</span>
+                            <span class="absolute bottom-2 left-2 bg-slate-950/80 text-white text-[9px] font-bold px-2 py-0.5 rounded">
+                                📍 22.6891° N, 75.8642° E
+                            </span>
+                        </div>
+                        <div class="p-3 text-xs">
+                            <p class="font-extrabold">Apna Chai Corner</p>
+                            <p class="text-slate-500 dark:text-slate-400 text-[11px]">Bholaram Marg • Yesterday</p>
+                        </div>
+                    </div>
+
+                    <!-- Proof Card 3 -->
+                    <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60">
+                        <div class="h-36 bg-gradient-to-br from-indigo-500/20 to-purple-500/20 flex flex-col items-center justify-center p-4 text-center relative">
+                            <span class="text-4xl">🏢☕</span>
+                            <span class="text-[11px] font-extrabold mt-2 text-slate-700 dark:text-slate-200">600 Cups Delivered</span>
+                            <span class="absolute bottom-2 left-2 bg-slate-950/80 text-white text-[9px] font-bold px-2 py-0.5 rounded">
+                                📍 22.7533° N, 75.8937° E
+                            </span>
+                        </div>
+                        <div class="p-3 text-xs">
+                            <p class="font-extrabold">IT Park Canteen</p>
+                            <p class="text-slate-500 dark:text-slate-400 text-[11px]">Vijay Nagar • Yesterday</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Section: Live Captured Customer Leads Table -->
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div>
+                    <h2 class="text-xl font-extrabold" data-i18n="leadsTableTitle">Live Captured Customer Leads (ग्राहकों की सूची)</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="leadsTableSub">जिन ग्राहकों ने आपका QR स्कैन करके कूपन जनरेट किया है, उनका रियल-टाइम डेटा:</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <!-- Privacy Phone Mask Toggle -->
+                    <button onclick="togglePhoneMask()" id="maskToggleBtn" class="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-extrabold px-3 py-2 rounded-xl hover:border-indigo-500 transition">
+                        👁️ Show Full Numbers
+                    </button>
+                    <input type="text" id="leadSearch" oninput="filterLeadsTable()" placeholder="🔍 Search Name or Code..." class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold focus:outline-none">
+                    <select id="statusFilter" onchange="filterLeadsTable()" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold focus:outline-none">
+                        <option value="all">All Status</option>
+                        <option value="Redeemed">✅ Redeemed</option>
+                        <option value="Active">⏳ Active</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-slate-200 dark:border-slate-800 text-[11px] font-extrabold uppercase text-slate-400">
+                            <th class="py-3 px-4">Customer Name</th>
+                            <th class="py-3 px-4">WhatsApp Number</th>
+                            <th class="py-3 px-4">Coupon Code</th>
+                            <th class="py-3 px-4">Scan Source</th>
+                            <th class="py-3 px-4">Status</th>
+                            <th class="py-3 px-4 text-right">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leadsTableBody" class="divide-y divide-slate-100 dark:divide-slate-800 text-xs sm:text-sm"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Security PIN Unlock & Session Lock Logic (Database Verified)
+        let isPhoneMasked = true;
+
+        async function unlockDashboard(e) {
+            if (e) e.preventDefault();
+            const campId = document.getElementById('authCampId').value.trim().toUpperCase();
+            const pin = document.getElementById('authPinInput').value.trim();
+            const errEl = document.getElementById('pinErrorMsg');
+            const btn = document.getElementById('unlockSubmitBtn');
+
+            btn.innerText = '⏳ Verifying in MySQL...';
+
+            try {
+                // Verify directly against Node.js + MySQL API
+                const res = await fetch('/api/campaigns/verify-pin', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ campaign_code: campId, access_pin: pin })
+                });
+                const data = await res.json();
+
+                if (res.ok && data.success) {
+                    grantDashboardAccess(data.campaign.campaign_code, data.campaign.brand_name);
+                } else {
+                    errEl.innerText = '❌ ' + (data.message || 'गलत Campaign ID या Security PIN!');
+                    errEl.classList.remove('hidden');
+                }
+            } catch (networkErr) {
+                // Fallback check against locally created campaigns in browser if backend isn't running yet
+                const savedLocalPins = JSON.parse(localStorage.getItem('instant_offer_campaign_pins') || '{}');
+                const normalizedId = campId.startsWith('#') ? campId : '#' + campId;
+
+                if (savedLocalPins[normalizedId] && savedLocalPins[normalizedId].pin === pin) {
+                    grantDashboardAccess(normalizedId, savedLocalPins[normalizedId].brand);
+                } else {
+                    errEl.innerText = '❌ अमान्य Campaign ID या PIN! कृपया सही यूनिक PIN डालें।';
+                    errEl.classList.remove('hidden');
+                }
+            } finally {
+                btn.innerText = '🔓 Verify from Database & Unlock →';
+            }
+        }
+
+        function grantDashboardAccess(campCode, brandName) {
+            document.getElementById('securityGateOverlay').classList.add('hidden');
+            document.getElementById('pinErrorMsg').classList.add('hidden');
+            document.getElementById('campIdText').innerText = 'Campaign ID: ' + campCode;
+            if (brandName) {
+                document.getElementById('campBrandTitle').innerText = brandName + ' — Indore';
+            }
+            sessionStorage.setItem('instant_client_unlocked', JSON.stringify({ campCode, brandName }));
+        }
+
+        function lockDashboard() {
+            sessionStorage.removeItem('instant_client_unlocked');
+            document.getElementById('authPinInput').value = '';
+            document.getElementById('securityGateOverlay').classList.remove('hidden');
+        }
+
+        const existingSession = JSON.parse(sessionStorage.getItem('instant_client_unlocked') || 'null');
+        if (existingSession && existingSession.campCode) {
+            grantDashboardAccess(existingSession.campCode, existingSession.brandName);
+        }
+
+        function togglePhoneMask() {
+            isPhoneMasked = !isPhoneMasked;
+            document.getElementById('maskToggleBtn').innerText = isPhoneMasked ? '👁️ Show Full Numbers' : '🙈 Mask Numbers';
+            filterLeadsTable();
+        }
+
+        function formatPhonePrivacy(phone) {
+            if (!isPhoneMasked) return `+91 ${phone}`;
+            return `+91 ${phone.substring(0, 2)}XXXX${phone.substring(6)}`;
+        }
+
+        // Bilingual Dictionary
+        let currentLang = 'hinglish';
+        const i18n = {
+            hinglish: {
+                lockTitle: "Client Dashboard Access",
+                lockSub: 'अपना Campaign ID और 4-Digit Security PIN दर्ज करें (PIN: <strong class="text-indigo-600 dark:text-amber-400">2005</strong>)',
+                exportBtn: "Download Leads (CSV / Excel)",
+                stat1Title: "Units Distributed",
+                stat2Title: "Total QR Scans",
+                stat3Title: "Verified Leads",
+                stat4Title: "Coupons Redeemed",
+                chartTitle: "किस Area से सबसे ज़्यादा Scans आए?",
+                chartSub: "हर इलाके के Batch QR का लाइव परफॉर्मेंस डेटा:",
+                aiTip: "Bhawarkua से सबसे ज़्यादा 40.7% कस्टमर दुकान पर आ रहे हैं। अगले बैच में 5,000 अतिरिक्त कप इस ज़ोन में बढ़ाने से ROI 2x हो सकता है।",
+                proofTitle: "Geo-Tagged Photo Proofs (वितरण सबूत)",
+                leadsTableTitle: "Live Captured Customer Leads (ग्राहकों की सूची)",
+                leadsTableSub: "जिन ग्राहकों ने आपका QR स्कैन करके कूपन जनरेट किया है, उनका रियल-टाइम डेटा:"
+            },
+            english: {
+                lockTitle: "Client Dashboard Access",
+                lockSub: 'Enter your Campaign ID and 4-Digit Security PIN (PIN: <strong class="text-indigo-600 dark:text-amber-400">2005</strong>)',
+                exportBtn: "Download Leads (CSV / Excel)",
+                stat1Title: "Units Distributed",
+                stat2Title: "Total QR Scans",
+                stat3Title: "Verified Leads",
+                stat4Title: "Coupons Redeemed",
+                chartTitle: "किस Area से सबसे ज़्यादा Scans आए?",
+                chartSub: "हर इलाके के Batch QR का लाइव परफॉर्मेंस डेटा:",
+                aiTip: "Bhawarkua से सबसे ज़्यादा 40.7% कस्टमर दुकान पर आ रहे हैं। अगले बैच में 5,000 अतिरिक्त कप इस ज़ोन में बढ़ाने से ROI 2x हो सकता है।",
+                proofTitle: "Geo-Tagged Photo Proofs (वितरण सबूत)",
+                leadsTableTitle: "Live Captured Customer Leads (ग्राहकों की सूची)",
+                leadsTableSub: "जिन ग्राहकों ने आपका QR स्कैन करके कूपन जनरेट किया है, उनका रियल-टाइम डेटा:"
+            },
+            english: {
+                lockTitle: "Client Dashboard Access",
+                lockSub: 'Enter your Campaign ID and 4-Digit Security PIN (Demo PIN: <strong class="text-indigo-600 dark:text-amber-400">2026</strong>)',
+                exportBtn: "Download Leads (CSV / Excel)",
+                stat1Title: "Units Distributed",
+                stat2Title: "Total QR Scans",
+                stat3Title: "Verified Leads",
+                stat4Title: "Coupons Redeemed",
+                chartTitle: "Area-Wise QR Scan Performance",
+                chartSub: "Real-time scan conversion across target clusters:",
+                aiTip: "Bhawarkua delivers the highest 40.7% store walk-in rate. Adding 5,000 more tea cups in this cluster can 2x your campaign ROI.",
+                proofTitle: "Geo-Tagged Photo Proofs of Distribution",
+                leadsTableTitle: "Live Captured Customer Leads",
+                leadsTableSub: "Real-time customer database generated via QR scans:"
+            }
+        };
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'hinglish' ? 'english' : 'hinglish';
+            document.getElementById('langToggleBtn').innerText = currentLang === 'hinglish' ? '🌐 Hinglish' : '🌐 English';
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[currentLang][key]) el.innerHTML = i18n[currentLang][key];
+            });
+        }
+
+        // Dark / Light Mode Toggle
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            document.getElementById('themeToggleBtn').innerText = isDark ? '☀️' : '🌙';
+            localStorage.setItem('instant_offer_theme', isDark ? 'dark' : 'light');
+        }
+
+        if (localStorage.getItem('instant_offer_theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+            document.getElementById('themeToggleBtn').innerText = '☀️';
+        }
+
+        // Sample Leads Dataset
+        const leadsData = [
+            { name: "Ankit Verma", phone: "9826041290", code: "CHAI-7392", source: "☕ Tea Cup #BHK-104", status: "Redeemed", time: "10 mins ago" },
+            { name: "Priya Patidar", phone: "9755188231", code: "CHAI-4810", source: "☕ Tea Cup #BHK-112", status: "Active", time: "24 mins ago" },
+            { name: "Rohan Chouhan", phone: "9179234510", code: "CHAI-9021", source: "☕ Tea Cup #VJN-045", status: "Redeemed", time: "1 hr ago" },
+            { name: "Sneha Agrawal", phone: "8871299402", code: "CHAI-3184", source: "☕ Tea Cup #BHK-119", status: "Active", time: "2 hrs ago" },
+            { name: "Deepak Yadav", phone: "9981456723", code: "CHAI-6540", source: "☕ Tea Cup #BLR-088", status: "Redeemed", time: "3 hrs ago" }
+        ];
+
+        function renderLeads(list) {
+            const tbody = document.getElementById('leadsTableBody');
+            tbody.innerHTML = '';
+
+            list.forEach(lead => {
+                const badge = lead.status === 'Redeemed'
+                    ? `<span class="bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-[11px] font-extrabold px-2.5 py-1 rounded-full">✅ Redeemed</span>`
+                    : `<span class="bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 text-[11px] font-extrabold px-2.5 py-1 rounded-full">⏳ Active</span>`;
+
+                const waMsg = encodeURIComponent(`Hi ${lead.name}, thanks for claiming your Chai & Code Cafe coupon (${lead.code})! Visit us today to enjoy Flat ₹100 OFF.`);
+
+                tbody.innerHTML += `
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+                        <td class="py-3.5 px-4 font-extrabold">${lead.name}<span class="block text-[10px] font-normal text-slate-400">${lead.time}</span></td>
+                        <td class="py-3.5 px-4 font-mono font-semibold text-slate-600 dark:text-slate-300">${formatPhonePrivacy(lead.phone)}</td>
+                        <td class="py-3.5 px-4"><span class="font-mono font-extrabold text-indigo-600 dark:text-amber-400 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg">${lead.code}</span></td>
+                        <td class="py-3.5 px-4 text-xs font-semibold text-slate-500 dark:text-slate-400">${lead.source}</td>
+                        <td class="py-3.5 px-4">${badge}</td>
+                        <td class="py-3.5 px-4 text-right">
+                            <a href="https://wa.me/91${lead.phone}?text=${waMsg}" target="_blank" class="inline-block bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold px-3 py-1.5 rounded-lg transition">
+                                💬 Follow-up
+                            </a>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function filterLeadsTable() {
+            const q = document.getElementById('leadSearch').value.toLowerCase();
+            const st = document.getElementById('statusFilter').value;
+            const filtered = leadsData.filter(l => {
+                const matchText = l.name.toLowerCase().includes(q) || l.code.toLowerCase().includes(q) || l.phone.includes(q);
+                const matchStatus = st === 'all' || l.status === st;
+                return matchText && matchStatus;
+            });
+            renderLeads(filtered);
+        }
+
+        // Switch Demo Campaign Stats
+        function switchCampaignData() {
+            const val = document.getElementById('campaignSwitcher').value;
+            if (val === 'apex') {
+                document.getElementById('campIdText').innerText = 'Campaign ID: #CMP-109';
+                document.getElementById('campBrandTitle').innerText = 'Apex IAS & MPPSC Academy';
+                document.getElementById('campSubtitle').innerText = '15,000 Xerox Cover Sheets • Bhawarkua & Geeta Bhawan • Offer Booster Active';
+                document.getElementById('statUnits').innerHTML = '12,200 <span class="text-xs font-bold text-slate-400">/ 15k</span>';
+                document.getElementById('statScans').innerText = '1,890';
+                document.getElementById('statLeads').innerText = '645';
+                document.getElementById('statRedeemed').innerText = '214';
+            } else {
+                document.getElementById('campIdText').innerText = 'Campaign ID: #CMP-104';
+                document.getElementById('campBrandTitle').innerText = 'Chai & Code Cafe — Indore';
+                document.getElementById('campSubtitle').innerText = '10,000 Printed Tea Cups • Bhawarkua & Vijay Nagar Cluster • Offer Booster Active';
+                document.getElementById('statUnits').innerHTML = '8,450 <span class="text-xs font-bold text-slate-400">/ 10k</span>';
+                document.getElementById('statScans').innerText = '1,284';
+                document.getElementById('statLeads').innerText = '412';
+                document.getElementById('statRedeemed').innerText = '168';
+            }
+        }
+
+        // Real CSV Export Function
+        function downloadLeadsCSV() {
+            const headers = ["Customer Name,WhatsApp Number,Coupon Code,Scan Source,Status,Time"];
+            const rows = leadsData.map(l => `"${l.name}","${l.phone}","${l.code}","${l.source}","${l.status}","${l.time}"`);
+            const csvContent = "data:text/csv;charset=utf-8," + [headers, ...rows].join("\n");
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "INSTANT_Offer_Verified_Leads.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Initial Render
+        renderLeads(leadsData);
+    </script>
+</body>
+</html>

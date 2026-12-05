@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merchant Verify Portal — INSTANT Offer | Cashier Redemption</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; transition: background-color 0.3s, color 0.3s; }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col justify-between antialiased">
+
+    <!-- Merchant Security PIN Gate Overlay -->
+    <div id="merchantPinOverlay" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-sm w-full p-7 shadow-2xl border-2 border-amber-500 text-center">
+            <div class="w-14 h-14 bg-amber-500/15 text-amber-600 dark:text-amber-400 rounded-2xl flex items-center justify-center mx-auto text-2xl font-extrabold mb-3">
+                🏪
+            </div>
+            <span class="text-[10px] font-extrabold uppercase tracking-widest bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 px-3 py-1 rounded-full">
+                Authorized Store Cashier Only
+            </span>
+            <h2 class="text-xl font-extrabold mt-3" data-i18n="gateTitle">Merchant Terminal Login</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="gateSub">
+                कूपन वेरिफाई करने के लिए 4-Digit Store PIN डालें (PIN: <strong class="text-indigo-600 dark:text-amber-400">2005</strong>)
+            </p>
+
+            <form onsubmit="unlockMerchantPortal(event)" class="mt-5 space-y-3 text-left">
+                <div>
+                    <label class="block text-[11px] font-extrabold text-slate-500 uppercase mb-1">Store / Outlet Name</label>
+                    <input type="text" id="storeNameInput" value="Chai & Code Cafe (Bhawarkua)" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-extrabold focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-extrabold text-slate-500 uppercase mb-1">4-Digit Cashier PIN</label>
+                    <input type="password" id="merchantPinInput" maxlength="4" value="2005" required placeholder="••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-center text-lg font-extrabold tracking-[0.5em] focus:border-amber-500 focus:outline-none">
+                </div>
+                <p id="merchantPinErr" class="hidden text-xs font-bold text-rose-500 text-center">❌ गलत PIN! कृपया 2005 डालें।</p>
+                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold py-3 rounded-xl shadow-lg transition text-xs sm:text-sm">
+                    🔓 Open Cashier Terminal →
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 sticky top-0 z-40">
+        <div class="max-w-3xl mx-auto px-4 py-3.5 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2.5">
+                <div class="w-9 h-9 bg-gradient-to-br from-indigo-600 to-amber-500 rounded-xl flex items-center justify-center text-white font-extrabold text-lg shadow">
+                    ⚡
+                </div>
+                <div class="leading-none">
+                    <span class="text-lg font-extrabold tracking-tight">INSTANT <span class="text-amber-500">Offer</span></span>
+                    <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-0.5">Merchant Verify • Page 05</span>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-2">
+                <!-- Hinglish / English Toggle -->
+                <button onclick="toggleLanguage()" id="langBtn" class="bg-indigo-50 dark:bg-indigo-950 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold px-2.5 py-1.5 rounded-xl">
+                    🌐 Hinglish
+                </button>
+                <!-- Dark / Light Mode Toggle -->
+                <button onclick="toggleTheme()" id="themeBtn" class="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-2 rounded-xl text-xs">
+                    🌙
+                </button>
+                <!-- Lock Terminal -->
+                <button onclick="lockMerchantPortal()" class="bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400 text-xs font-extrabold px-2.5 py-1.5 rounded-xl">
+                    🔒 Lock
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Cashier Verification Workspace -->
+    <main class="max-w-3xl w-full mx-auto px-4 py-8 space-y-6">
+
+        <!-- Active Outlet Status Bar -->
+        <div class="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md border border-slate-800">
+            <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    ACTIVE COUNTER TERMINAL
+                </span>
+                <h1 class="text-lg sm:text-xl font-extrabold mt-0.5" id="activeStoreBanner">Chai & Code Cafe (Bhawarkua)</h1>
+            </div>
+            <div class="bg-slate-800 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300">
+                Today Redeemed: <strong class="text-amber-400 text-sm" id="todayRedeemedCount">14</strong>
+            </div>
+        </div>
+
+        <!-- Coupon Code Lookup & Verification Card -->
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-indigo-500/30">
+            <h2 class="text-xl sm:text-2xl font-extrabold text-center" data-i18n="verifyHeading">Customer Coupon Code Verify करें</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 text-center mt-1" data-i18n="verifySub">
+                ग्राहक के फोन पर दिख रहा 8-अंकों का Coupon Code नीचे डालें (उदा: <span class="font-mono font-bold text-indigo-600 dark:text-amber-400">CHAI-4810</span>)
+            </p>
+
+            <form onsubmit="checkCouponCode(event)" class="mt-6 max-w-md mx-auto space-y-4">
+                <div>
+                    <input type="text" id="couponCodeInput" required placeholder="EX: CHAI-4810" class="w-full px-4 py-4 rounded-2xl border-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-center text-2xl font-mono font-extrabold uppercase tracking-widest focus:border-indigo-600 focus:outline-none">
+                </div>
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold py-4 rounded-2xl shadow-lg transition text-sm sm:text-base" data-i18n="checkBtn">
+                    🔍 Check & Verify Coupon →
+                </button>
+            </form>
+
+            <!-- Quick Test Sample Chips for Easy Demo -->
+            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 text-center">
+                <span class="text-[11px] font-bold text-slate-400 block mb-2">🧪 Test Sample Codes (Click to Fill):</span>
+                <div class="flex flex-wrap justify-center gap-2">
+                    <button type="button" onclick="fillTestCode('CHAI-4810')" class="text-xs font-mono font-extrabold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 px-3 py-1 rounded-lg hover:scale-105 transition">
+                        CHAI-4810 (Valid)
+                    </button>
+                    <button type="button" onclick="fillTestCode('CHAI-3184')" class="text-xs font-mono font-extrabold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 px-3 py-1 rounded-lg hover:scale-105 transition">
+                        CHAI-3184 (Valid)
+                    </button>
+                    <button type="button" onclick="fillTestCode('CHAI-7392')" class="text-xs font-mono font-extrabold bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 px-3 py-1 rounded-lg hover:scale-105 transition">
+                        CHAI-7392 (Already Used)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Verification Result Box (Dynamic) -->
+            <div id="verificationResultBox" class="hidden mt-6"></div>
+        </div>
+
+        <!-- Recent Redemption Audit Log -->
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-base sm:text-lg font-extrabold" data-i18n="recentTitle">Recent Redemptions (आज के वेरिफाइड कूपन)</h3>
+                <span class="text-[11px] font-bold text-slate-400">Anti-Fraud Log</span>
+            </div>
+            <div id="redemptionLogList" class="space-y-3"></div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-5 text-xs text-slate-400 font-semibold">
+        <a href="client-dashboard.html" class="text-indigo-500 hover:underline font-bold">← Client Dashboard</a> • ⚡ INSTANT Offer Cashier Security
+    </footer>
+
+    <script>
+        // PIN Gate Logic (PIN: 2005)
+        function unlockMerchantPortal(e) {
+            if (e) e.preventDefault();
+            const pin = document.getElementById('merchantPinInput').value.trim();
+            const storeName = document.getElementById('storeNameInput').value.trim();
+            if (pin === '2005') {
+                document.getElementById('merchantPinOverlay').classList.add('hidden');
+                document.getElementById('merchantPinErr').classList.add('hidden');
+                if (storeName) document.getElementById('activeStoreBanner').innerText = storeName;
+                sessionStorage.setItem('instant_merchant_unlocked', 'true');
+            } else {
+                document.getElementById('merchantPinErr').classList.remove('hidden');
+            }
+        }
+
+        function lockMerchantPortal() {
+            sessionStorage.removeItem('instant_merchant_unlocked');
+            document.getElementById('merchantPinInput').value = '';
+            document.getElementById('merchantPinOverlay').classList.remove('hidden');
+        }
+
+        if (sessionStorage.getItem('instant_merchant_unlocked') === 'true') {
+            document.getElementById('merchantPinOverlay').classList.add('hidden');
+        }
+
+        // Bilingual Dictionary
+        let currentLang = 'hinglish';
+        const i18n = {
+            hinglish: {
+                gateTitle: "Merchant Terminal Login",
+                gateSub: 'कूपन वेरिफाई करने के लिए 4-Digit Store PIN डालें (PIN: <strong class="text-indigo-600 dark:text-amber-400">2005</strong>)',
+                verifyHeading: "Customer Coupon Code Verify करें",
+                verifySub: 'ग्राहक के फोन पर दिख रहा 8-अंकों का Coupon Code नीचे डालें (उदा: <span class="font-mono font-bold text-indigo-600 dark:text-amber-400">CHAI-4810</span>)',
+                checkBtn: "🔍 Check & Verify Coupon →",
+                recentTitle: "Recent Redemptions (आज के वेरिफाइड कूपन)"
+            },
+            english: {
+                gateTitle: "Merchant Terminal Login",
+                gateSub: 'Enter 4-Digit Store PIN to verify coupons (PIN: <strong class="text-indigo-600 dark:text-amber-400">2005</strong>)',
+                verifyHeading: "Verify Customer Coupon Code",
+                verifySub: 'Enter the 8-character Coupon Code shown on the customer’s phone (e.g., <span class="font-mono font-bold text-indigo-600 dark:text-amber-400">CHAI-4810</span>)',
+                checkBtn: "🔍 Check & Verify Coupon →",
+                recentTitle: "Recent Redemptions (Today\'s Audit Log)"
+            }
+        };
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'hinglish' ? 'english' : 'hinglish';
+            document.getElementById('langBtn').innerText = currentLang === 'hinglish' ? '🌐 Hinglish' : '🌐 English';
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[currentLang][key]) el.innerHTML = i18n[currentLang][key];
+            });
+        }
+
+        // Dark / Light Mode Toggle
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            document.getElementById('themeBtn').innerText = isDark ? '☀️' : '🌙';
+            localStorage.setItem('instant_offer_theme', isDark ? 'dark' : 'light');
+        }
+
+        if (localStorage.getItem('instant_offer_theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+            document.getElementById('themeBtn').innerText = '☀️';
+        }
+
+        // Simulated Coupon Database
+        const couponDatabase = {
+            "CHAI-4810": { customer: "Priya Patidar", phone: "9755188231", offer: "FLAT ₹100 OFF on Coffee + Sandwich", status: "VALID", redeemedAt: null },
+            "CHAI-3184": { customer: "Sneha Agrawal", phone: "8871299402", offer: "FLAT ₹100 OFF on Coffee + Sandwich", status: "VALID", redeemedAt: null },
+            "CHAI-7392": { customer: "Ankit Verma", phone: "9826041290", offer: "FLAT ₹100 OFF on Coffee + Sandwich", status: "USED", redeemedAt: "Today, 02:15 PM" },
+            "APEX-9021": { customer: "Rohan Chouhan", phone: "9179234510", offer: "3 Days Free Demo + ₹1,500 Scholarship", status: "VALID", redeemedAt: null }
+        };
+
+        const auditLogs = [
+            { code: "CHAI-7392", customer: "Ankit Verma", offer: "Flat ₹100 OFF", time: "Today, 02:15 PM" },
+            { code: "CHAI-6540", customer: "Deepak Yadav", offer: "Flat ₹100 OFF", time: "Today, 12:40 PM" }
+        ];
+
+        function fillTestCode(code) {
+            document.getElementById('couponCodeInput').value = code;
+            checkCouponCode();
+        }
+
+        function checkCouponCode(e) {
+            if (e) e.preventDefault();
+            const rawCode = document.getElementById('couponCodeInput').value.trim().toUpperCase();
+            const resultBox = document.getElementById('verificationResultBox');
+            resultBox.classList.remove('hidden');
+
+            const record = couponDatabase[rawCode];
+
+            if (!record) {
+                resultBox.innerHTML = `
+                    <div class="bg-rose-50 dark:bg-rose-950/60 border-2 border-rose-500 rounded-2xl p-5 text-center">
+                        <span class="text-3xl">🚫</span>
+                        <h4 class="text-lg font-extrabold text-rose-700 dark:text-rose-300 mt-1">Invalid Coupon Code!</h4>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">यह कोड (${rawCode}) सिस्टम में मौजूद नहीं है। कृपया सही कोड जांचें।</p>
+                    </div>
+                `;
+                return;
+            }
+
+            if (record.status === "USED") {
+                resultBox.innerHTML = `
+                    <div class="bg-amber-50 dark:bg-amber-950/60 border-2 border-amber-500 rounded-2xl p-5 text-center">
+                        <span class="text-3xl">⚠️</span>
+                        <h4 class="text-lg font-extrabold text-amber-800 dark:text-amber-300 mt-1">Coupon Already Redeemed!</h4>
+                        <p class="text-xs text-slate-700 dark:text-slate-300 mt-1">
+                            यह कूपन (<strong>${rawCode}</strong>) पहले ही <strong>${record.redeemedAt}</strong> पर इस्तेमाल हो चुका है। दोबारा डिस्काउंट न दें।
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Valid Active Coupon
+            resultBox.innerHTML = `
+                <div class="bg-emerald-50 dark:bg-emerald-950/60 border-2 border-emerald-500 rounded-2xl p-5">
+                    <div class="flex items-center justify-between border-b border-emerald-200 dark:border-emerald-800 pb-3">
+                        <span class="bg-emerald-600 text-white text-xs font-extrabold px-3 py-1 rounded-full">✅ 100% VALID COUPON</span>
+                        <span class="font-mono font-extrabold text-base text-emerald-800 dark:text-emerald-300">${rawCode}</span>
+                    </div>
+                    <div class="mt-3 space-y-1 text-xs sm:text-sm">
+                        <p><strong>Customer:</strong> ${record.customer} (+91 ${record.phone})</p>
+                        <p><strong>Approved Offer:</strong> <span class="text-indigo-700 dark:text-amber-400 font-extrabold">${record.offer}</span></p>
+                    </div>
+                    <button onclick="markAsRedeemed('${rawCode}')" class="mt-4 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 rounded-xl shadow-md transition text-sm">
+                        ✔ Confirm & Mark as Redeemed
+                    </button>
+                </div>
+            `;
+        }
+
+        function markAsRedeemed(code) {
+            const record = couponDatabase[code];
+            if (!record || record.status === "USED") return;
+
+            const nowTime = "Just now (" + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ")";
+            record.status = "USED";
+            record.redeemedAt = nowTime;
+
+            // Increment Counter
+            const counterEl = document.getElementById('todayRedeemedCount');
+            counterEl.innerText = parseInt(counterEl.innerText) + 1;
+
+            // Add to Audit Log
+            auditLogs.unshift({
+                code: code,
+                customer: record.customer,
+                offer: record.offer,
+                time: nowTime
+            });
+            renderAuditLogs();
+
+            // Show Success Banner
+            document.getElementById('verificationResultBox').innerHTML = `
+                <div class="bg-slate-900 text-white rounded-2xl p-5 text-center border-2 border-emerald-500">
+                    <span class="text-3xl">🎉</span>
+                    <h4 class="text-lg font-extrabold text-emerald-400 mt-1">Coupon Redeemed & Locked!</h4>
+                    <p class="text-xs text-slate-300 mt-1">Code <strong>${code}</strong> अब Permanently Lock हो गया है। ग्राहक को ऑफर दें।</p>
+                </div>
+            `;
+            document.getElementById('couponCodeInput').value = '';
+        }
+
+        function renderAuditLogs() {
+            const listEl = document.getElementById('redemptionLogList');
+            listEl.innerHTML = auditLogs.map(item => `
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex justify-between items-center text-xs">
+                    <div>
+                        <span class="font-mono font-extrabold text-indigo-600 dark:text-amber-400">${item.code}</span>
+                        <span class="font-extrabold ml-2">${item.customer}</span>
+                        <p class="text-slate-500 dark:text-slate-400 mt-0.5">${item.offer}</p>
+                    </div>
+                    <span class="text-emerald-600 dark:text-emerald-400 font-bold text-right">${item.time}</span>
+                </div>
+            `).join('');
+        }
+
+        // Initial Render
+        renderAuditLogs();
+    </script>
+</body>
+</html>

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Signup — INSTANT Offer | Brand, Partner & Customer Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; transition: background-color 0.3s, color 0.3s; }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col justify-between antialiased">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2.5">
+                <div class="w-10 h-10 bg-gradient-to-br from-indigo-600 to-amber-500 rounded-xl flex items-center justify-center text-white font-extrabold text-xl shadow-md">
+                    ⚡
+                </div>
+                <div class="leading-none">
+                    <span class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">INSTANT <span class="text-amber-500">Offer</span></span>
+                    <span class="block text-[10px] font-bold text-slate-400 tracking-widest uppercase mt-0.5">Unified Account Access</span>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Hinglish / English Toggle -->
+                <button onclick="toggleLanguage()" id="langBtn" class="bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold px-3 py-2 rounded-xl transition">
+                    🌐 Hinglish
+                </button>
+                <!-- Dark / Light Mode Toggle -->
+                <button onclick="toggleTheme()" id="themeBtn" class="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-2 rounded-xl text-sm hover:scale-105 transition">
+                    🌙
+                </button>
+                <a href="index.html" class="hidden sm:inline-block text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:text-indigo-600 px-3 py-2">
+                    ← Home
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Auth Workspace -->
+    <main class="flex-1 flex items-center justify-center px-4 py-10">
+        <div class="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+
+            <!-- Left Dynamic Role Showcase Panel (5 Columns) -->
+            <div id="roleShowcasePanel" class="lg:col-span-5 bg-gradient-to-br from-indigo-900 via-slate-900 to-slate-950 text-white p-8 flex flex-col justify-between">
+                <div>
+                    <span id="roleBadge" class="inline-block bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+                        🏢 Brand / Advertiser Account
+                    </span>
+                    <h2 id="roleTitle" class="text-2xl sm:text-3xl font-extrabold mt-4 leading-snug">
+                        अपने Brand के Ads और Leads को Live ट्रैक करें
+                    </h2>
+                    <p id="roleDesc" class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+                        चाय के कप, पेपर बैग और ऑटो हुड पर चलने वाले आपके कैंपेन के लाइव QR स्कैन, कस्टमर नंबर और Geo-Tagged फोटो प्रूफ एक ही डैशबोर्ड पर देखें।
+                    </p>
+
+                    <div id="roleFeaturesList" class="mt-6 space-y-3 text-xs text-slate-200">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">✓</span>
+                            <span>Real-time QR Scan & Coupon Analytics</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">✓</span>
+                            <span>One-click CSV / Excel Lead Export</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">✓</span>
+                            <span>GPS Verified Shop Distribution Proofs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-5 border-t border-slate-800 text-[11px] text-slate-400 flex justify-between items-center">
+                    <span>🔒 256-bit Encrypted Session</span>
+                    <span class="text-amber-400 font-bold">INSTANT Offer ID</span>
+                </div>
+            </div>
+
+            <!-- Right Auth Form Area (7 Columns) -->
+            <div class="lg:col-span-7 p-6 sm:p-10">
+                
+                <!-- 3-Role Selector Pills -->
+                <div class="mb-6">
+                    <label class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2" data-i18n="selectRoleLabel">
+                        1. अपना Account Type चुनें (Select Role):
+                    </label>
+                    <div class="grid grid-cols-3 gap-2 bg-slate-100 dark:bg-slate-800 p-1.5 rounded-2xl">
+                        <button type="button" onclick="selectUserRole('brand')" id="roleBtnBrand" class="bg-indigo-600 text-white font-extrabold text-xs py-2.5 px-2 rounded-xl shadow transition text-center">
+                            🏢 Brand / Ad
+                        </button>
+                        <button type="button" onclick="selectUserRole('partner')" id="roleBtnPartner" class="text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white font-extrabold text-xs py-2.5 px-2 rounded-xl transition text-center">
+                            🏪 Shop / Printer
+                        </button>
+                        <button type="button" onclick="selectUserRole('customer')" id="roleBtnCustomer" class="text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white font-extrabold text-xs py-2.5 px-2 rounded-xl transition text-center">
+                            🎁 Customer
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Login / Signup Mode Tabs -->
+                <div class="flex border-b border-slate-200 dark:border-slate-800 mb-6">
+                    <button type="button" onclick="switchAuthMode('login')" id="tabLogin" class="pb-3 px-4 text-sm font-extrabold border-b-2 border-indigo-600 text-indigo-600 dark:text-amber-400 dark:border-amber-400 transition">
+                        Login (लॉगिन करें)
+                    </button>
+                    <button type="button" onclick="switchAuthMode('signup')" id="tabSignup" class="pb-3 px-4 text-sm font-extrabold border-b-2 border-transparent text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition">
+                        New Signup (नया अकाउंट)
+                    </button>
+                </div>
+
+                <!-- Unified Login / Signup Form -->
+                <form id="authMainForm" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+                    
+                    <!-- Extra Signup Fields (Hidden in Login Mode) -->
+                    <div id="signupExtraFields" class="hidden space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1" id="fullNameLabel">आपका पूरा नाम *</label>
+                                <input type="text" id="authFullName" placeholder="Ex: Rahul Sharma" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold focus:border-indigo-600 focus:outline-none">
+                            </div>
+                            <div id="orgFieldWrapper">
+                                <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1" id="orgNameLabel">कंपनी / ब्रांड का नाम *</label>
+                                <input type="text" id="authOrgName" placeholder="Ex: Chai & Code Cafe" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold focus:border-indigo-600 focus:outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Partner Sub-Role Selector (Visible only for Partner Signup) -->
+                        <div id="partnerSubTypeBox" class="hidden">
+                            <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">Partner Category चुनें *</label>
+                            <select id="authPartnerType" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold focus:outline-none">
+                                <option value="shop">☕ Tea Stall / Kirana / Food Cart (Free Cups & Bags)</option>
+                                <option value="auto">🛺 Auto Rickshaw / Society Lift (Monthly Rent)</option>
+                                <option value="printer">🖨️ Offset / Cup Printing Press Vendor</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Common Mobile Field -->
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1" data-i18n="phoneEmailLabel">
+                            WhatsApp Mobile Number (10 Digits) *
+                        </label>
+                        <input type="tel" id="authMobile" required pattern="[0-9]{10}" placeholder="Ex: 9826012345" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold focus:border-indigo-600 focus:outline-none">
+                    </div>
+
+                    <!-- Password Field -->
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300" data-i18n="passLabel">
+                                आपका अपना Password सेट करें / डालें *
+                            </label>
+                        </div>
+                        <input type="password" id="authPassword" required minlength="4" placeholder="अपना सुरक्षित पासवर्ड लिखें" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold focus:border-indigo-600 focus:outline-none">
+                    </div>
+
+                    <!-- Optional Area Cluster for Customer/Partner Signup -->
+                    <div id="areaClusterField" class="hidden">
+                        <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">आपका मुख्य इलाका (Preferred Area)</label>
+                        <select id="authArea" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold focus:outline-none">
+                            <option value="Bhawarkua">Bhawarkua / Bholaram Marg</option>
+                            <option value="Vijay Nagar">Vijay Nagar / LIG</option>
+                            <option value="Palasia">Palasia / Geeta Bhawan</option>
+                            <option value="Rajwada">Rajwada / Sarafa</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" id="authSubmitBtn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold py-4 rounded-2xl shadow-lg transition text-sm sm:text-base mt-2">
+                        🔐 Brand Dashboard में Login करें →
+                    </button>
+                </form>
+
+                <!-- Feedback / Redirect Alert -->
+                <div id="authFeedbackBox" class="hidden mt-5 p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-400 text-center text-xs">
+                    <p class="font-extrabold text-emerald-800 dark:text-emerald-300 text-sm" id="authFeedbackTitle">✅ Authentication Successful!</p>
+                    <p class="text-slate-600 dark:text-slate-300 mt-1" id="authFeedbackSub"></p>
+                    <a id="authRedirectLink" href="client-dashboard.html" class="inline-block mt-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-5 py-2.5 rounded-xl transition">
+                        Open Dashboard Now →
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-5 text-xs text-slate-400 font-semibold">
+        ⚡ INSTANT Offer Technologies • Single Sign-On for Brands, Partners & Customers
+    </footer>
+
+    <script>
+        let currentRole = 'brand'; // 'brand' | 'partner' | 'customer'
+        let currentMode = 'login'; // 'login' | 'signup'
+        let currentLang = 'hinglish';
+
+        const roleConfig = {
+            brand: {
+                badge: "🏢 Brand / Advertiser Account",
+                titleHi: "अपने Brand के Ads और Leads को Live ट्रैक करें",
+                titleEn: "Track Your Brand Ads & Verified Leads Live",
+                descHi: "चाय के कप, पेपर बैग और ऑटो हुड पर चलने वाले आपके कैंपेन के लाइव QR स्कैन, कस्टमर नंबर और Geo-Tagged फोटो प्रूफ एक ही डैशबोर्ड पर देखें।",
+                descEn: "Monitor live QR scans, customer WhatsApp numbers, and GPS-verified shop distribution photos from a single advertiser dashboard.",
+                features: [
+                    "Real-time QR Scan & Coupon Analytics",
+                    "One-click CSV / Excel Lead Export",
+                    "GPS Verified Shop Distribution Proofs"
+                ],
+                orgLabel: "कंपनी / ब्रांड का नाम *",
+                orgPlaceholder: "Ex: Chai & Code Cafe",
+                loginBtnHi: "🔐 Brand Dashboard में Login करें →",
+                loginBtnEn: "🔐 Login to Brand Dashboard →",
+                signupBtnHi: "🚀 Brand Account बनाएं →",
+                signupBtnEn: "🚀 Create Brand Account →",
+                redirectUrl: "client-dashboard.html",
+                redirectText: "Go to Client Analytics Dashboard →"
+            },
+            partner: {
+                badge: "🏪 Shop / Auto / Print Partner",
+                titleHi: "Free Cup/Bag सप्लाई और Print Orders मैनेज करें",
+                titleEn: "Manage Free Supplies, Rent & Bulk Print Orders",
+                descHi: "चाय दुकान, ठेले, ऑटो चालक और प्रिंटिंग प्रेस पार्टनर्स अपने ऑर्डर, मासिक किराया और कूपन वेरिफिकेशन टर्मिनल यहाँ से एक्सेस करें।",
+                descEn: "Tea stalls, food carts, auto drivers, and printing presses can manage supply schedules, monthly payouts, and coupon verification.",
+                features: [
+                    "100% Free Branded Tea Cups & Carry Bags",
+                    "Instant Cashier Coupon Verify Terminal",
+                    "Regular Bulk Orders for Printing Presses"
+                ],
+                orgLabel: "दुकान / ठेले / प्रेस का नाम *",
+                orgPlaceholder: "Ex: Shree Krishna Tea Stall",
+                loginBtnHi: "🔐 Partner / Cashier Portal खोलें →",
+                loginBtnEn: "🔐 Login to Partner Portal →",
+                signupBtnHi: "🤝 Partner Account रजिस्टर करें →",
+                signupBtnEn: "🤝 Register as Partner →",
+                redirectUrl: "verify.html",
+                redirectText: "Open Merchant & Partner Portal →"
+            },
+            customer: {
+                badge: "🎁 Customer Rewards Wallet",
+                titleHi: "अपने सभी Claimed Coupons एक जगह सुरक्षित रखें",
+                titleEn: "Keep All Your Claimed Coupons Safe in One Wallet",
+                descHi: "चाय के कप या पेपर बैग से स्कैन किए गए सभी डिस्काउंट कूपन, उनकी एक्सपायरी टाइम और आपके इलाके के नए ऑफर्स यहाँ देखें।",
+                descEn: "Access all discount coupons unlocked from tea cups or paper bags, check expiry timers, and discover fresh local deals.",
+                features: [
+                    "Instant Access to Saved QR Coupons",
+                    "48-Hour Expiry Alerts & Store Maps",
+                    "Exclusive Deals in Bhawarkua & Vijay Nagar"
+                ],
+                orgLabel: "",
+                orgPlaceholder: "",
+                loginBtnHi: "🎁 अपने Coupons देखें (Login) →",
+                loginBtnEn: "🎁 Login to View My Coupons →",
+                signupBtnHi: "✨ Free Customer Account बनाएं →",
+                signupBtnEn: "✨ Create Free Rewards Account →",
+                redirectUrl: "offers.html",
+                redirectText: "Explore Live Offer Wall →"
+            }
+        };
+
+        function selectUserRole(role) {
+            currentRole = role;
+            const cfg = roleConfig[role];
+
+            ['brand', 'partner', 'customer'].forEach(r => {
+                const btn = document.getElementById('roleBtn' + r.charAt(0).toUpperCase() + r.slice(1));
+                if (r === role) {
+                    btn.className = "bg-indigo-600 text-white font-extrabold text-xs py-2.5 px-2 rounded-xl shadow transition text-center";
+                } else {
+                    btn.className = "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white font-extrabold text-xs py-2.5 px-2 rounded-xl transition text-center";
+                }
+            });
+
+            document.getElementById('roleBadge').innerText = cfg.badge;
+            document.getElementById('roleTitle').innerText = currentLang === 'hinglish' ? cfg.titleHi : cfg.titleEn;
+            document.getElementById('roleDesc').innerText = currentLang === 'hinglish' ? cfg.descHi : cfg.descEn;
+            document.getElementById('roleFeaturesList').innerHTML = cfg.features.map(f => `
+                <div class="flex items-center gap-2.5">
+                    <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">✓</span>
+                    <span>${f}</span>
+                </div>
+            `).join('');
+
+            const orgWrapper = document.getElementById('orgFieldWrapper');
+            const partnerSubBox = document.getElementById('partnerSubTypeBox');
+            if (role === 'customer') {
+                orgWrapper.classList.add('hidden');
+                partnerSubBox.classList.add('hidden');
+            } else {
+                orgWrapper.classList.remove('hidden');
+                document.getElementById('orgNameLabel').innerText = cfg.orgLabel;
+                document.getElementById('authOrgName').placeholder = cfg.orgPlaceholder;
+                if (role === 'partner') {
+                    partnerSubBox.classList.remove('hidden');
+                } else {
+                    partnerSubBox.classList.add('hidden');
+                }
+            }
+
+            updateSubmitButtonText();
+            document.getElementById('authFeedbackBox').classList.add('hidden');
+        }
+
+        function switchAuthMode(mode) {
+            currentMode = mode;
+            const tabLogin = document.getElementById('tabLogin');
+            const tabSignup = document.getElementById('tabSignup');
+            const extraFields = document.getElementById('signupExtraFields');
+            const areaField = document.getElementById('areaClusterField');
+
+            if (mode === 'login') {
+                tabLogin.className = "pb-3 px-4 text-sm font-extrabold border-b-2 border-indigo-600 text-indigo-600 dark:text-amber-400 dark:border-amber-400 transition";
+                tabSignup.className = "pb-3 px-4 text-sm font-extrabold border-b-2 border-transparent text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition";
+                extraFields.classList.add('hidden');
+                areaField.classList.add('hidden');
+            } else {
+                tabSignup.className = "pb-3 px-4 text-sm font-extrabold border-b-2 border-indigo-600 text-indigo-600 dark:text-amber-400 dark:border-amber-400 transition";
+                tabLogin.className = "pb-3 px-4 text-sm font-extrabold border-b-2 border-transparent text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition";
+                extraFields.classList.remove('hidden');
+                areaField.classList.remove('hidden');
+            }
+            updateSubmitButtonText();
+            document.getElementById('authFeedbackBox').classList.add('hidden');
+        }
+
+        function updateSubmitButtonText() {
+            const cfg = roleConfig[currentRole];
+            const btn = document.getElementById('authSubmitBtn');
+            if (currentMode === 'login') {
+                btn.innerText = currentLang === 'hinglish' ? cfg.loginBtnHi : cfg.loginBtnEn;
+            } else {
+                btn.innerText = currentLang === 'hinglish' ? cfg.signupBtnHi : cfg.signupBtnEn;
+            }
+        }
+
+        async function handleAuthSubmit(e) {
+            e.preventDefault();
+            const mobile = document.getElementById('authMobile').value.trim();
+            const password = document.getElementById('authPassword').value.trim();
+            const fullName = document.getElementById('authFullName').value.trim() || "User";
+            const orgName = document.getElementById('authOrgName').value.trim();
+            const partnerType = document.getElementById('authPartnerType').value;
+            const area = document.getElementById('authArea').value;
+            const cfg = roleConfig[currentRole];
+            const submitBtn = document.getElementById('authSubmitBtn');
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = "⏳ Connecting to MySQL...";
+
+            try {
+                const response = await fetch('/api/auth/register-or-login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        mode: currentMode,
+                        role: currentRole,
+                        full_name: fullName,
+                        org_name: orgName,
+                        partner_type: partnerType,
+                        mobile: mobile,
+                        password: password,
+                        area_cluster: area
+                    })
+                });
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    const feedbackBox = document.getElementById('authFeedbackBox');
+                    feedbackBox.className = "mt-5 p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-400 text-center text-xs";
+                    document.getElementById('authFeedbackTitle').innerText = "❌ Authentication Failed";
+                    document.getElementById('authFeedbackSub').innerText = data.message || "गलत पासवर्ड या मोबाइल नंबर!";
+                    document.getElementById('authRedirectLink').classList.add('hidden');
+                    feedbackBox.classList.remove('hidden');
+                    return;
+                }
+
+                localStorage.setItem('instant_offer_active_user', JSON.stringify({
+                    role: currentRole,
+                    mobile: mobile,
+                    name: data.user ? data.user.full_name : fullName,
+                    loggedInAt: new Date().toISOString()
+                }));
+
+                const feedbackBox = document.getElementById('authFeedbackBox');
+                feedbackBox.className = "mt-5 p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-400 text-center text-xs";
+                document.getElementById('authFeedbackTitle').innerText = currentMode === 'login'
+                    ? `✅ Welcome Back (${mobile})!`
+                    : `🎉 Account & Password Saved in MySQL!`;
+                document.getElementById('authFeedbackSub').innerText = `आपका ${cfg.badge} सेशन डेटाबेस से वेरिफाई हो गया है।`;
+                
+                const redirectBtn = document.getElementById('authRedirectLink');
+                redirectBtn.classList.remove('hidden');
+                redirectBtn.href = cfg.redirectUrl;
+                redirectBtn.innerText = cfg.redirectText;
+                feedbackBox.classList.remove('hidden');
+            } catch (err) {
+                const feedbackBox = document.getElementById('authFeedbackBox');
+                feedbackBox.className = "mt-5 p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/60 border border-amber-400 text-center text-xs";
+                document.getElementById('authFeedbackTitle').innerText = "⚠️ Server Offline";
+                document.getElementById('authFeedbackSub').innerText = "कृपया VS Code में 'node server.js' चालू करें ताकि MySQL से पासवर्ड वेरिफाई हो सके।";
+                document.getElementById('authRedirectLink').classList.add('hidden');
+                feedbackBox.classList.remove('hidden');
+            } finally {
+                submitBtn.disabled = false;
+                updateSubmitButtonText();
+            }
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'hinglish' ? 'english' : 'hinglish';
+            document.getElementById('langBtn').innerText = currentLang === 'hinglish' ? '🌐 Hinglish' : '🌐 English';
+            selectUserRole(currentRole);
+        }
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            document.getElementById('themeBtn').innerText = isDark ? '☀️' : '🌙';
+            localStorage.setItem('instant_offer_theme', isDark ? 'dark' : 'light');
+        }
+
+        if (localStorage.getItem('instant_offer_theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+            document.getElementById('themeBtn').innerText = '☀️';
+        }
+
+        selectUserRole('brand');
+    </script>
+</body>
+</html>

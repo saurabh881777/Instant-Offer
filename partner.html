@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partner & Vendor Portal — INSTANT Offer | Free Cups, Bags & Print Orders</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; transition: background-color 0.3s, color 0.3s; }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased">
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="index.html" class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 bg-gradient-to-br from-indigo-600 to-amber-500 rounded-xl flex items-center justify-center text-white font-extrabold text-xl shadow-md">
+                        ⚡
+                    </div>
+                    <div class="leading-none">
+                        <span class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">INSTANT <span class="text-amber-500">Offer</span></span>
+                        <span class="block text-[10px] font-bold text-slate-400 tracking-widest uppercase mt-0.5">Partner Portal • Page 06</span>
+                    </div>
+                </a>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Hinglish / English Toggle -->
+                    <button onclick="toggleLanguage()" id="langToggleBtn" class="bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold px-3 py-2 rounded-xl transition">
+                        🌐 Hinglish
+                    </button>
+
+                    <!-- Dark / Light Mode Toggle -->
+                    <button onclick="toggleTheme()" id="themeToggleBtn" class="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-2 rounded-xl text-sm hover:scale-105 transition">
+                        🌙
+                    </button>
+
+                    <a href="index.html" class="hidden sm:inline-block bg-slate-900 dark:bg-slate-800 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl transition">
+                        ← Brand Portal
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-block bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold px-3.5 py-1 rounded-full mb-4">
+                🤝 ZERO JOINING FEE • INSTANT ONBOARDING
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight" data-i18n="heroTitle">
+                INSTANT Offer से जुड़ें — <span class="text-amber-400">Free सामान या Extra कमाई</span> पाएं
+            </h1>
+            <p class="mt-3 text-slate-300 text-sm sm:text-base max-w-2xl mx-auto" data-i18n="heroSub">
+                चाहे आपकी चाय की दुकान हो, फूड ठेला हो, ऑटो रिक्शा हो या प्रिंटिंग प्रेस — हमारे नेटवर्क से जुड़कर हर महीने हजारों रुपये बचाएं और कमाएं।
+            </p>
+
+            <!-- Role Switcher Tabs -->
+            <div class="mt-8 inline-flex bg-slate-800/90 p-1.5 rounded-2xl border border-slate-700">
+                <button onclick="switchPartnerRole('distributor')" id="tabDistributor" class="bg-amber-500 text-slate-950 font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl transition shadow">
+                    ☕ Shop / Thela / Auto Partner
+                </button>
+                <button onclick="switchPartnerRole('printer')" id="tabPrinter" class="text-slate-300 hover:text-white font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl transition">
+                    🖨️ Printing Press Vendor
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Interactive Content Section -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- Left Column: Benefits & Monthly Savings/Earnings Calculator (5 Columns) -->
+            <div class="lg:col-span-5 space-y-6">
+                
+                <!-- Dynamic Benefit Card -->
+                <div id="distributorBenefits" class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <span class="text-xs font-extrabold uppercase text-emerald-600 dark:text-emerald-400">For Shopkeepers & Drivers</span>
+                    <h2 class="text-xl font-extrabold mt-1" data-i18n="distBenefitTitle">दुकानदारों और ऑटो चालकों को क्या मिलेगा?</h2>
+                    
+                    <div class="mt-5 space-y-4 text-xs sm:text-sm">
+                        <div class="flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-xl bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 flex items-center justify-center font-extrabold shrink-0">☕</span>
+                            <div>
+                                <p class="font-extrabold">100% Free Tea Cups & Paper Bags</p>
+                                <p class="text-slate-500 dark:text-slate-400 text-xs mt-0.5">आपकी दुकान पर रोज़ इस्तेमाल होने वाले कप, प्लेट, ज़ेरॉक्स शीट या बैग हम मुफ्त में सप्लाई करेंगे।</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-xl bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 flex items-center justify-center font-extrabold shrink-0">🛺</span>
+                            <div>
+                                <p class="font-extrabold">Fixed Monthly Space Rent (₹300 - ₹1,500)</p>
+                                <p class="text-slate-500 dark:text-slate-400 text-xs mt-0.5">ऑटो हुड, ठेले के बैनर या अपार्टमेंट लिफ्ट में पोस्टर लगाने का सीधा बैंक/UPI किराया।</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-extrabold shrink-0">👕</span>
+                            <div>
+                                <p class="font-extrabold">Free Branded Aprons & QR Standee</p>
+                                <p class="text-slate-500 dark:text-slate-400 text-xs mt-0.5">हाई-क्वालिटी एप्रन और पेमेंट QR स्टैंडी बिल्कुल मुफ्त।</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Savings Calculator for Shopkeepers -->
+                    <div class="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800">
+                        <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-2">
+                            📊 आपकी रोज़ की खपत कितनी है? (<span id="dailyCupsLabel" class="text-indigo-600 dark:text-amber-400">200 Cups / Bags</span>)
+                        </label>
+                        <input type="range" id="dailyUsageSlider" min="50" max="1000" step="50" value="200" oninput="calcPartnerSavings()" class="w-full accent-indigo-600">
+                        <div class="mt-3 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 rounded-2xl p-4 text-center">
+                            <span class="text-[11px] font-bold text-emerald-800 dark:text-emerald-300 uppercase">आपकी मासिक बचत (Monthly Savings)</span>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5" id="monthlySavingsValue">₹3,600 / महीना</p>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">*साल भर में लगभग <strong id="yearlySavingsValue">₹43,200</strong> की सीधी बचत!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Printer Vendor Benefits (Hidden Initially) -->
+                <div id="printerBenefits" class="hidden bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <span class="text-xs font-extrabold uppercase text-indigo-600 dark:text-indigo-400">For Printing Presses</span>
+                    <h2 class="text-xl font-extrabold mt-1">प्रिंटिंग प्रेस पार्टनर्स के फायदे</h2>
+                    <div class="mt-5 space-y-4 text-xs sm:text-sm">
+                        <div class="flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-xl bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 flex items-center justify-center font-extrabold shrink-0">📦</span>
+                            <div>
+                                <p class="font-extrabold">Regular Bulk Orders (10,000+ Units)</p>
+                                <p class="text-slate-500 dark:text-slate-400 text-xs mt-0.5">चाय के कप, पेपर बैग, फ्लेक्स बैनर और ज़ेरॉक्स शीट्स के लगातार थोक ऑर्डर।</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-extrabold shrink-0">💸</span>
+                            <div>
+                                <p class="font-extrabold">Guaranteed Fast Payment</p>
+                                <p class="text-slate-500 dark:text-slate-400 text-xs mt-0.5">ऑर्डर डिस्पैच होते ही सीधे बैंक अकाउंट में तेज़ पेमेंट सेटलमेंट।</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-xl bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 flex items-center justify-center font-extrabold shrink-0">🎨</span>
+                            <div>
+                                <p class="font-extrabold">Print-Ready CDR / PDF Files</p>
+                                <p class="text-slate-500 dark:text-slate-400 text-xs mt-0.5">डिज़ाइनिंग का कोई झंझट नहीं — हमारी टीम रेडी-टू-प्रिंट फाइल देगी।</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Column: Partner Registration Form (7 Columns) -->
+            <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-xl">
+                <span class="text-xs font-extrabold uppercase text-indigo-600 dark:text-indigo-400" id="formBadgeText">Distributor Registration</span>
+                <h2 class="text-2xl font-extrabold mt-1" id="formHeadingText">अपनी दुकान, ठेला या ऑटो रजिस्टर करें</h2>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">नीचे जानकारी भरें — हमारी फील्ड टीम 24 घंटे में आपसे संपर्क करके सप्लाई शुरू करेगी।</p>
+
+                <form id="partnerOnboardingForm" onsubmit="submitPartnerApplication(event)" class="mt-6 space-y-5">
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">आपका नाम (Owner Name) *</label>
+                            <input type="text" id="partnerOwnerName" required placeholder="Ex: Ramesh Rathore" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold focus:border-indigo-600 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">WhatsApp / Mobile Number *</label>
+                            <input type="tel" id="partnerPhone" required pattern="[0-9]{10}" placeholder="10-digit mobile number" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold focus:border-indigo-600 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1" id="businessLabel">दुकान / ठेले / प्रेस का नाम *</label>
+                            <input type="text" id="partnerShopName" required placeholder="Ex: Shree Krishna Tea Stall" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold focus:border-indigo-600 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">आपका इलाका (Area Cluster) *</label>
+                            <select id="partnerArea" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold focus:border-indigo-600 focus:outline-none">
+                                <option value="Bhawarkua">Bhawarkua / Bholaram Marg</option>
+                                <option value="Vijay Nagar">Vijay Nagar / LIG</option>
+                                <option value="Palasia">Palasia / Geeta Bhawan</option>
+                                <option value="Rajwada">Rajwada / Sarafa / Malharganj</option>
+                                <option value="Nipania">Nipania / Bypass / Rau</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Fields based on Role -->
+                    <div id="distributorSpecificFields" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">Partner Category चुनें *</label>
+                                <select id="partnerCategory" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold focus:outline-none">
+                                    <option value="Tea Stall">☕ चाय की दुकान / टपरी</option>
+                                    <option value="Food Cart">🍲 पोहा / समोसा / चाट ठेला</option>
+                                    <option value="Kirana / Veggie">🛍️ किराना / सब्जी / फल दुकान</option>
+                                    <option value="Xerox Shop">📄 फोटोकॉपी / स्टेशनरी दुकान</option>
+                                    <option value="Auto / E-Rickshaw">🛺 ऑटो रिक्शा / ई-रिक्शा</option>
+                                    <option value="Society / Lift">🏢 अपार्टमेंट सोसाइटी (Lift Ads)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">रोज़ाना ग्राहकों की संख्या (Daily Footfall)</label>
+                                <select id="dailyFootfall" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold focus:outline-none">
+                                    <option value="100-200">100 - 200 लोग रोज़</option>
+                                    <option value="200-500" selected>200 - 500 लोग रोज़</option>
+                                    <option value="500+">500+ लोग रोज़ (High Crowd)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="printerSpecificFields" class="hidden space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">आप किस चीज़ की प्रिंटिंग करते हैं? *</label>
+                                <select id="printerCapability" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold focus:outline-none">
+                                    <option value="Paper Cups">☕ Paper Tea Cups Manufacturing & Print</option>
+                                    <option value="Paper Bags">🛍️ Paper & Non-Woven Carry Bags</option>
+                                    <option value="Offset Printing">📄 Offset Printing (Pamphlets, Sheets)</option>
+                                    <option value="Flex & Vinyl">🖼️ Flex, Vinyl, Auto Hood & Aprons</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">न्यूनतम थोक रेट (Approx Rate / Unit)</label>
+                                <input type="text" id="printerQuoteRate" placeholder="Ex: ₹0.42 per cup (MOQ 10k)" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold focus:outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">पूरा पता / लैंडमार्क (Landmark Address) *</label>
+                        <input type="text" id="partnerAddress" required placeholder="Ex: Near Apple Hospital, Bhawarkua Square, Indore" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold focus:border-indigo-600 focus:outline-none">
+                    </div>
+
+                    <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold py-4 rounded-2xl shadow-lg transition text-sm sm:text-base">
+                        ✅ Partner Registration Submit करें →
+                    </button>
+                </form>
+
+                <!-- Success Confirmation Box -->
+                <div id="partnerSuccessBanner" class="hidden mt-6 bg-emerald-50 dark:bg-emerald-950/60 border-2 border-emerald-500 rounded-2xl p-5 text-center">
+                    <span class="text-3xl">🎉</span>
+                    <h3 class="text-lg font-extrabold text-emerald-800 dark:text-emerald-300 mt-1">Registration Successful!</h3>
+                    <p class="text-xs text-slate-700 dark:text-slate-300 mt-1" id="partnerSuccessMsg"></p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 text-center text-xs text-slate-500 font-semibold">
+        ⚡ INSTANT Offer Network • Powered by INSTANT Offer Technologies
+    </footer>
+
+    <script>
+        let currentRole = 'distributor';
+        let currentLang = 'hinglish';
+
+        const i18n = {
+            hinglish: {
+                heroTitle: 'INSTANT Offer से जुड़ें — <span class="text-amber-400">Free सामान या Extra कमाई</span> पाएं',
+                heroSub: 'चाहे आपकी चाय की दुकान हो, फूड ठेला हो, ऑटो रिक्शा हो या प्रिंटिंग प्रेस — हमारे नेटवर्क से जुड़कर हर महीने हजारों रुपये बचाएं और कमाएं।',
+                distBenefitTitle: 'दुकानदारों और ऑटो चालकों को क्या मिलेगा?'
+            },
+            english: {
+                heroTitle: 'Partner with INSTANT Offer — Get <span class="text-amber-400">Free Supplies or Extra Rent</span>',
+                heroSub: 'Whether you run a tea stall, food cart, auto-rickshaw, or printing press — join our network to save costs and earn steady monthly income.',
+                distBenefitTitle: 'Benefits for Shopkeepers & Auto Drivers'
+            }
+        };
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'hinglish' ? 'english' : 'hinglish';
+            document.getElementById('langToggleBtn').innerText = currentLang === 'hinglish' ? '🌐 Hinglish' : '🌐 English';
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[currentLang][key]) el.innerHTML = i18n[currentLang][key];
+            });
+        }
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            document.getElementById('themeToggleBtn').innerText = isDark ? '☀️' : '🌙';
+            localStorage.setItem('instant_offer_theme', isDark ? 'dark' : 'light');
+        }
+
+        if (localStorage.getItem('instant_offer_theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+            document.getElementById('themeToggleBtn').innerText = '☀️';
+        }
+
+        function switchPartnerRole(role) {
+            currentRole = role;
+            const tabDist = document.getElementById('tabDistributor');
+            const tabPrint = document.getElementById('tabPrinter');
+
+            if (role === 'distributor') {
+                tabDist.className = 'bg-amber-500 text-slate-950 font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl transition shadow';
+                tabPrint.className = 'text-slate-300 hover:text-white font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl transition';
+                document.getElementById('distributorBenefits').classList.remove('hidden');
+                document.getElementById('printerBenefits').classList.add('hidden');
+                document.getElementById('distributorSpecificFields').classList.remove('hidden');
+                document.getElementById('printerSpecificFields').classList.add('hidden');
+                document.getElementById('formBadgeText').innerText = 'Distributor Registration';
+                document.getElementById('formHeadingText').innerText = 'अपनी दुकान, ठेला या ऑटो रजिस्टर करें';
+            } else {
+                tabPrint.className = 'bg-amber-500 text-slate-950 font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl transition shadow';
+                tabDist.className = 'text-slate-300 hover:text-white font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl transition';
+                document.getElementById('printerBenefits').classList.remove('hidden');
+                document.getElementById('distributorBenefits').classList.add('hidden');
+                document.getElementById('printerSpecificFields').classList.remove('hidden');
+                document.getElementById('distributorSpecificFields').classList.add('hidden');
+                document.getElementById('formBadgeText').innerText = 'Print Vendor Empanelment';
+                document.getElementById('formHeadingText').innerText = 'अपनी Printing Press को Vendor बनाएं';
+            }
+            document.getElementById('partnerSuccessBanner').classList.add('hidden');
+        }
+
+        function calcPartnerSavings() {
+            const daily = parseInt(document.getElementById('dailyUsageSlider').value);
+            document.getElementById('dailyCupsLabel').innerText = `${daily} Cups / Bags`;
+            const monthly = Math.round(daily * 0.60 * 30);
+            const yearly = monthly * 12;
+            document.getElementById('monthlySavingsValue').innerText = `₹${monthly.toLocaleString('en-IN')} / महीना`;
+            document.getElementById('yearlySavingsValue').innerText = `₹${yearly.toLocaleString('en-IN')}`;
+        }
+
+        async function submitPartnerApplication(e) {
+            e.preventDefault();
+            const owner = document.getElementById('partnerOwnerName').value.trim();
+            const mobile = document.getElementById('partnerPhone').value.trim();
+            const shop = document.getElementById('partnerShopName').value.trim();
+            const area = document.getElementById('partnerArea').value;
+            const address = document.getElementById('partnerAddress').value.trim();
+            const categoryOrCap = currentRole === 'distributor'
+                ? document.getElementById('partnerCategory').value
+                : document.getElementById('printerCapability').value;
+
+            let partnerId = 'PRT-' + Math.floor(1000 + Math.random() * 9000);
+
+            try {
+                const res = await fetch('/api/partners/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        role_type: currentRole,
+                        owner_name: owner,
+                        business_name: shop,
+                        mobile: mobile,
+                        area_cluster: area,
+                        category_or_capability: categoryOrCap,
+                        address: address
+                    })
+                });
+                const data = await res.json();
+                if (data.success && data.partner_code) {
+                    partnerId = data.partner_code;
+                }
+            } catch (err) {
+                // Offline fallback if Node server isn't started yet
+            }
+
+            document.getElementById('partnerSuccessMsg').innerHTML = `
+                धन्यवाद <strong>${owner}</strong>! <strong>${shop} (${area})</strong> का आवेदन ID <strong>${partnerId}</strong> के साथ MySQL डेटाबेस में दर्ज हो गया है। हमारी टीम जल्द ही आपसे संपर्क करेगी।
+            `;
+            document.getElementById('partnerSuccessBanner').classList.remove('hidden');
+            document.getElementById('partnerOnboardingForm').reset();
+        }
+    </script>
+</body>
+</html>

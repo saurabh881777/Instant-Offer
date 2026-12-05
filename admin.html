@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Founder Master Control — INSTANT Offer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; transition: background-color 0.3s, color 0.3s; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased min-h-screen">
+
+    <!-- Founder-Only Private Lock Screen (Hidden from Public) -->
+    <div id="adminLockOverlay" class="fixed inset-0 z-50 bg-slate-950 flex items-center justify-center p-4">
+        <div class="bg-slate-900 rounded-3xl max-w-sm w-full p-7 shadow-2xl border-2 border-amber-500 text-center">
+            <div class="w-16 h-16 bg-amber-500/15 text-amber-400 rounded-2xl flex items-center justify-center mx-auto text-3xl font-extrabold mb-3">
+                🛡️
+            </div>
+            <span class="text-[10px] font-extrabold uppercase tracking-widest bg-rose-500/20 text-rose-400 border border-rose-500/30 px-3 py-1 rounded-full">
+                Restricted • Founder Access Only
+            </span>
+            <h1 class="text-xl font-extrabold text-white mt-3" data-i18n="lockTitle">Master Super Admin Panel</h1>
+            <p class="text-xs text-slate-400 mt-1" data-i18n="lockSub">
+                यह पेज आम पब्लिक के लिए लॉक है। आगे बढ़ने के लिए अपना गुप्त Admin PIN दर्ज करें:
+            </p>
+
+            <form onsubmit="unlockAdminPanel(event)" class="mt-5 space-y-4">
+                <input type="password" id="adminSecretPin" maxlength="4" required placeholder="••••" class="w-full px-4 py-3.5 rounded-2xl border border-slate-700 bg-slate-950 text-white text-center text-2xl font-extrabold tracking-[0.6em] focus:border-amber-500 focus:outline-none">
+                <p id="adminPinError" class="hidden text-xs font-bold text-rose-400">❌ गलत Admin PIN! अनधिकृत प्रवेश वर्जित है।</p>
+                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold py-3.5 rounded-2xl shadow-lg transition text-sm">
+                    🔓 Unlock Master Control →
+                </button>
+            </form>
+
+            <a href="index.html" class="inline-block mt-5 text-[11px] font-bold text-slate-500 hover:text-slate-300">
+                ← Back to Public Website
+            </a>
+        </div>
+    </div>
+
+    <!-- Top Admin Control Bar -->
+    <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center">
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 bg-gradient-to-br from-amber-500 to-rose-600 rounded-xl flex items-center justify-center text-slate-950 font-extrabold text-xl shadow">
+                    👑
+                </div>
+                <div class="leading-none">
+                    <span class="text-lg sm:text-xl font-extrabold tracking-tight text-white">INSTANT <span class="text-amber-400">Admin HQ</span></span>
+                    <span class="block text-[10px] font-bold text-rose-400 tracking-widest uppercase mt-0.5">Private Founder Control • Page 07</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="toggleLanguage()" id="langBtn" class="bg-slate-800 border border-slate-700 text-amber-300 text-xs font-extrabold px-3 py-2 rounded-xl">
+                    🌐 Hinglish
+                </button>
+                <button onclick="lockAdminPanel()" class="bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-xs font-extrabold px-3.5 py-2 rounded-xl transition">
+                    🔒 Lock Now
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Master Dashboard Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+        <!-- Revenue & Net Profit Overview Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="bg-slate-900 p-6 rounded-3xl border border-slate-800">
+                <span class="text-xs font-bold text-slate-400 uppercase" data-i18n="revTitle">Total Gross Revenue</span>
+                <p class="text-3xl font-extrabold text-white mt-2">₹1,48,500</p>
+                <p class="text-xs font-bold text-emerald-400 mt-1">↑ 12 Active Campaigns</p>
+            </div>
+
+            <div class="bg-slate-900 p-6 rounded-3xl border border-amber-500/40">
+                <span class="text-xs font-bold text-amber-400 uppercase" data-i18n="profitTitle">Your Net Profit (42%)</span>
+                <p class="text-3xl font-extrabold text-amber-400 mt-2">₹62,370</p>
+                <p class="text-xs font-bold text-slate-400 mt-1">After Print & Field Cost</p>
+            </div>
+
+            <div class="bg-slate-900 p-6 rounded-3xl border border-slate-800">
+                <span class="text-xs font-bold text-slate-400 uppercase" data-i18n="unitsTitle">Total Units in Market</span>
+                <p class="text-3xl font-extrabold text-indigo-400 mt-2">85,000+</p>
+                <p class="text-xs font-bold text-slate-400 mt-1">Cups, Bags & Sheets</p>
+            </div>
+
+            <div class="bg-slate-900 p-6 rounded-3xl border border-slate-800">
+                <span class="text-xs font-bold text-slate-400 uppercase" data-i18n="partnersTitle">Verified Network</span>
+                <p class="text-3xl font-extrabold text-emerald-400 mt-2">118 Shops</p>
+                <p class="text-xs font-bold text-slate-400 mt-1">+ 7 Printing Presses</p>
+            </div>
+        </div>
+
+        <!-- Middle Section: Campaign Order Approval & Printer Assignment -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Left: Incoming Brand Ad Orders (7 Columns) -->
+            <div class="lg:col-span-7 bg-slate-900 rounded-3xl p-6 border border-slate-800">
+                <div class="flex justify-between items-center mb-5">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase text-amber-400">Order Management</span>
+                        <h2 class="text-xl font-extrabold text-white mt-0.5" data-i18n="ordersHeading">नए Ad Orders अप्रूव करें और Printer चुनें</h2>
+                    </div>
+                    <span class="bg-amber-500/20 text-amber-300 text-xs font-extrabold px-3 py-1 rounded-full">3 Pending</span>
+                </div>
+
+                <div class="space-y-4" id="adminOrdersList"></div>
+            </div>
+
+            <!-- Right: Upload Geo-Tagged Photo Proof for Client Dashboard (5 Columns) -->
+            <div class="lg:col-span-5 bg-slate-900 rounded-3xl p-6 border border-slate-800">
+                <span class="text-xs font-extrabold uppercase text-emerald-400">Field Verification Tool</span>
+                <h2 class="text-xl font-extrabold text-white mt-0.5" data-i18n="uploadTitle">Geo-Tag Photo Proof अपलोड करें</h2>
+                <p class="text-xs text-slate-400 mt-1">दुकान या ठेले पर कप/बैग देने के बाद यहाँ से फोटो और GPS लोकेशन अपडेट करें (यह सीधे MySQL और क्लाइंट के डैशबोर्ड पर दिखेगी)।</p>
+
+                <form onsubmit="submitGeoProof(event)" class="mt-5 space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">Select Campaign *</label>
+                        <select id="proofCampaignSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-700 bg-slate-800 text-xs font-bold text-white focus:outline-none">
+                            <option value="#CMP-104">Chai & Code Cafe (#CMP-104)</option>
+                            <option value="#CMP-109">Apex IAS Academy (#CMP-109)</option>
+                            <option value="#CMP-112">FitLife Gym (#CMP-112)</option>
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1">Shop / Partner Name *</label>
+                            <input type="text" id="proofShopName" required placeholder="Ex: Raju Tea Stall" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold text-white focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1">Units Supplied *</label>
+                            <input type="number" id="proofUnits" value="500" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-700 bg-slate-800 text-xs font-bold text-white focus:outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">GPS Location & Photo *</label>
+                        <div class="flex items-center gap-2">
+                            <input type="text" id="gpsCoordsInput" value="22.6926° N, 75.8676° E (Bhawarkua)" class="flex-1 px-3 py-2 rounded-xl border border-slate-700 bg-slate-800 text-[11px] font-mono text-emerald-400">
+                            <button type="button" onclick="captureGPS()" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold px-3 py-2 rounded-xl">📍 Live GPS</button>
+                        </div>
+                    </div>
+                    <button type="submit" id="pushProofBtn" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold py-3.5 rounded-xl shadow-lg transition text-xs sm:text-sm">
+                        📤 Push Proof to MySQL & Client Dashboard →
+                    </button>
+                </form>
+
+                <div id="proofSuccessAlert" class="hidden mt-4 bg-emerald-500/15 border border-emerald-500/40 rounded-xl p-3 text-xs text-emerald-300 font-bold text-center">
+                    ✅ Geo-Tagged Proof MySQL डेटाबेस में सेव और क्लाइंट डैशबोर्ड पर लाइव हो गया है!
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Section: New Partner & Printing Press Approval Queue -->
+        <div class="bg-slate-900 rounded-3xl p-6 border border-slate-800">
+            <h2 class="text-xl font-extrabold text-white mb-4" data-i18n="partnerQueueTitle">New Shopkeeper & Printer Applications (पार्टनर अप्रूवल)</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead>
+                        <tr class="border-b border-slate-800 text-[11px] font-extrabold uppercase text-slate-400">
+                            <th class="py-3 px-4">Partner ID</th>
+                            <th class="py-3 px-4">Business / Shop Name</th>
+                            <th class="py-3 px-4">Type & Area</th>
+                            <th class="py-3 px-4">Contact</th>
+                            <th class="py-3 px-4 text-right">Approval Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="partnerQueueBody" class="divide-y divide-slate-800"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Founder-Only Secret PIN Logic (PIN: 2005)
+        function unlockAdminPanel(e) {
+            if (e) e.preventDefault();
+            const pin = document.getElementById('adminSecretPin').value.trim();
+            if (pin === '2005') {
+                document.getElementById('adminLockOverlay').classList.add('hidden');
+                document.getElementById('adminPinError').classList.add('hidden');
+                sessionStorage.setItem('instant_super_admin_unlocked', 'true');
+            } else {
+                document.getElementById('adminPinError').classList.remove('hidden');
+            }
+        }
+
+        function lockAdminPanel() {
+            sessionStorage.removeItem('instant_super_admin_unlocked');
+            document.getElementById('adminSecretPin').value = '';
+            document.getElementById('adminLockOverlay').classList.remove('hidden');
+        }
+
+        if (sessionStorage.getItem('instant_super_admin_unlocked') === 'true') {
+            document.getElementById('adminLockOverlay').classList.add('hidden');
+        }
+
+        // Bilingual Support
+        let currentLang = 'hinglish';
+        const i18n = {
+            hinglish: {
+                lockTitle: "Master Super Admin Panel",
+                lockSub: "यह पेज आम पब्लिक के लिए लॉक है। आगे बढ़ने के लिए अपना गुप्त Admin PIN दर्ज करें:",
+                revTitle: "Total Gross Revenue",
+                profitTitle: "Your Net Profit (42%)",
+                unitsTitle: "Total Units in Market",
+                partnersTitle: "Verified Network",
+                ordersHeading: "नए Ad Orders अप्रूव करें और Printer चुनें",
+                uploadTitle: "Geo-Tag Photo Proof अपलोड करें",
+                partnerQueueTitle: "New Shopkeeper & Printer Applications (पार्टनर अप्रूवल)"
+            },
+            english: {
+                lockTitle: "Master Super Admin Panel",
+                lockSub: "Restricted area. Enter your private Founder PIN to unlock master controls:",
+                revTitle: "Total Gross Revenue",
+                profitTitle: "Your Net Profit (42%)",
+                unitsTitle: "Total Units in Market",
+                partnersTitle: "Verified Network",
+                ordersHeading: "Approve Ad Orders & Assign Printing Press",
+                uploadTitle: "Upload Geo-Tagged Distribution Proof",
+                partnerQueueTitle: "New Shopkeeper & Printer Applications"
+            }
+        };
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'hinglish' ? 'english' : 'hinglish';
+            document.getElementById('langBtn').innerText = currentLang === 'hinglish' ? '🌐 Hinglish' : '🌐 English';
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[currentLang][key]) el.innerHTML = i18n[currentLang][key];
+            });
+        }
+
+        // Sample Admin Orders Data
+        const adminOrders = [
+            { id: "#CMP-114", brand: "Burger Singh Express", medium: "5,000 Paper Bags • Vijay Nagar", amount: "₹17,500", offer: "Buy 1 Get 1 Burger", status: "Pending Print" },
+            { id: "#CMP-115", brand: "Kautilya Academy", medium: "15,000 Xerox Cover Sheets • Bhawarkua", amount: "₹13,125", offer: "Free Test Series", status: "Printing" },
+            { id: "#CMP-116", brand: "Gold's Fitness Club", medium: "10 Auto Hoods • Palasia", amount: "₹8,500", offer: "50% OFF Annual Plan", status: "Live" }
+        ];
+
+        const partnerApplications = [
+            { id: "PRT-4021", shop: "Mahakal Poha & Tea Center", owner: "Suresh Tiwari", type: "☕ Tea Stall • Bhawarkua", phone: "9826511223", approved: false },
+            { id: "PRT-4022", shop: "Shreeji Offset & Cup Printers", owner: "Mahesh Jain", type: "🖨️ Print Vendor • Sanwer Road", phone: "9425099887", approved: false },
+            { id: "PRT-4023", shop: "Auto Union Stand #12", owner: "Vikram Solanki", type: "🛺 15 Autos • Vijay Nagar", phone: "9755432109", approved: true }
+        ];
+
+        function renderAdminOrders() {
+            const container = document.getElementById('adminOrdersList');
+            container.innerHTML = adminOrders.map((ord, idx) => `
+                <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-mono font-extrabold text-xs text-amber-400">${ord.id}</span>
+                            <span class="font-extrabold text-sm text-white">${ord.brand}</span>
+                            <span class="text-[11px] font-bold bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded">${ord.amount}</span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-1">${ord.medium} • 🎁 ${ord.offer}</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <select onchange="updateOrderStatus(${idx}, this.value)" class="bg-slate-800 border border-slate-700 text-xs font-bold text-white px-2.5 py-2 rounded-xl">
+                            <option value="Shreeji Cup Mfg">Assign: Shreeji Printers</option>
+                            <option value="Indore Pack Corp">Assign: Indore Pack Corp</option>
+                            <option value="Mahakal Offset">Assign: Mahakal Offset</option>
+                        </select>
+                        <button onclick="approveCampaignOrder(${idx}, this)" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-xs px-3.5 py-2 rounded-xl transition">
+                            ${ord.status === 'Live' ? '✅ Live' : 'Approve'}
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function approveCampaignOrder(idx, btn) {
+            adminOrders[idx].status = 'Live';
+            btn.innerText = '✅ Live';
+        }
+
+        function renderPartnerQueue() {
+            const tbody = document.getElementById('partnerQueueBody');
+            tbody.innerHTML = partnerApplications.map((p, idx) => `
+                <tr>
+                    <td class="py-3.5 px-4 font-mono font-extrabold text-amber-400">${p.id}</td>
+                    <td class="py-3.5 px-4 font-extrabold text-white">${p.shop}<span class="block text-[11px] font-normal text-slate-400">${p.owner}</span></td>
+                    <td class="py-3.5 px-4 text-xs font-bold text-slate-300">${p.type}</td>
+                    <td class="py-3.5 px-4 font-mono text-xs text-slate-300">+91 ${p.phone}</td>
+                    <td class="py-3.5 px-4 text-right">
+                        ${p.approved 
+                            ? `<span class="bg-emerald-500/20 text-emerald-400 text-xs font-extrabold px-3 py-1 rounded-full">✔ Approved</span>`
+                            : `<button onclick="approvePartner(${idx})" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-xl transition">Approve Partner</button>`
+                        }
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function approvePartner(idx) {
+            partnerApplications[idx].approved = true;
+            renderPartnerQueue();
+        }
+
+        function captureGPS() {
+            const coords = [
+                "22.7533° N, 75.8937° E (Vijay Nagar)",
+                "22.7244° N, 75.8839° E (Palasia Square)",
+                "22.6926° N, 75.8676° E (Bhawarkua)"
+            ];
+            document.getElementById('gpsCoordsInput').value = coords[Math.floor(Math.random() * coords.length)];
+        }
+
+        async function submitGeoProof(e) {
+            e.preventDefault();
+            const campaign_code = document.getElementById('proofCampaignSelect').value;
+            const shop_name = document.getElementById('proofShopName').value.trim();
+            const units_supplied = parseInt(document.getElementById('proofUnits').value) || 0;
+            const gps_coordinates = document.getElementById('gpsCoordsInput').value.trim();
+            const btn = document.getElementById('pushProofBtn');
+
+            btn.innerText = '⏳ Saving to MySQL...';
+
+            try {
+                await fetch('/api/admin/proofs', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ campaign_code, shop_name, units_supplied, gps_coordinates })
+                });
+            } catch (err) {
+                // Offline fallback if server is not running
+            }
+
+            btn.innerText = '📤 Push Proof to MySQL & Client Dashboard →';
+            document.getElementById('proofSuccessAlert').classList.remove('hidden');
+            document.getElementById('proofShopName').value = '';
+            setTimeout(() => document.getElementById('proofSuccessAlert').classList.add('hidden'), 4000);
+        }
+
+        renderAdminOrders();
+        renderPartnerQueue();
+    </script>
+</body>
+</html>

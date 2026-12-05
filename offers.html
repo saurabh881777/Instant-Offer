@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Offer Wall — INSTANT Offer | Local Deals & Coupons</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; transition: background-color 0.3s, color 0.3s; }
+        /* Top Live Ticker Animation */
+        .marquee-wrapper { overflow: hidden; white-space: nowrap; }
+        .marquee-content { display: inline-flex; animation: marquee-scroll 26s linear infinite; }
+        .marquee-wrapper:hover .marquee-content { animation-play-state: paused; }
+        @keyframes marquee-scroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        /* Coupon Ticket Cutout Effect */
+        .coupon-card {
+            position: relative;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .coupon-card:hover {
+            transform: translateY(-4px);
+        }
+        .coupon-divider {
+            border-top: 2px dashed #cbd5e1;
+            position: relative;
+        }
+        .dark .coupon-divider {
+            border-top-color: #334155;
+        }
+        .coupon-divider::before, .coupon-divider::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            width: 18px;
+            height: 18px;
+            background-color: #f8fafc;
+            border-radius: 9999px;
+            border: 1px solid #e2e8f0;
+        }
+        .dark .coupon-divider::before, .dark .coupon-divider::after {
+            background-color: #0f172a;
+            border-color: #1e293b;
+        }
+        .coupon-divider::before { left: -26px; }
+        .coupon-divider::after { right: -26px; }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased">
+
+    <!-- Top Running Offer Ticker -->
+    <div class="bg-slate-950 text-white text-xs sm:text-sm py-2 border-b border-amber-500/30 marquee-wrapper">
+        <div class="marquee-content items-center gap-8 font-medium">
+            <span>🔥 <strong>FLASH DEAL:</strong> Bhawarkua में आज 412 लोगों ने Chai & Code का ₹100 Coupon क्लेम किया!</span>
+            <span class="text-slate-600">•</span>
+            <span>🎓 <strong>STUDENT SPECIAL:</strong> Apex IAS Academy (Vijay Nagar) — 3 Days Free Demo + ₹1,500 OFF</span>
+            <span class="text-slate-600">•</span>
+            <span>🏢 <strong>BRAND OWNERS:</strong> अपना Offer इस Wall पर Feature करने के लिए Offer Booster चुनें!</span>
+            <span class="text-slate-600">•</span>
+            <span>🔥 <strong>FLASH DEAL:</strong> Bhawarkua में आज 412 लोगों ने Chai & Code का ₹100 Coupon क्लेम किया!</span>
+            <span class="text-slate-600">•</span>
+            <span>🎓 <strong>STUDENT SPECIAL:</strong> Apex IAS Academy (Vijay Nagar) — 3 Days Free Demo + ₹1,500 OFF</span>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="index.html" class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 bg-gradient-to-br from-indigo-600 to-amber-500 rounded-xl flex items-center justify-center text-white font-extrabold text-xl shadow-md">
+                        ⚡
+                    </div>
+                    <div class="leading-none">
+                        <span class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">INSTANT <span class="text-amber-500">Offer</span></span>
+                        <span class="block text-[10px] font-bold text-slate-400 tracking-widest uppercase mt-0.5">Live Offer Wall • Page 02</span>
+                    </div>
+                </a>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Saved Coupons Button -->
+                    <button onclick="openSavedModal()" class="relative bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-extrabold px-3 py-2 rounded-xl transition flex items-center gap-1.5">
+                        <span>🎟️ My Coupons</span>
+                        <span id="savedCountBadge" class="bg-amber-500 text-slate-950 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">0</span>
+                    </button>
+
+                    <!-- Language Toggle (Hinglish / English) -->
+                    <button onclick="toggleLanguage()" id="langToggleBtn" class="bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold px-3 py-2 rounded-xl transition">
+                        🌐 Hinglish
+                    </button>
+
+                    <!-- Dark / Light Mode Toggle -->
+                    <button onclick="toggleTheme()" id="themeToggleBtn" class="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-2 rounded-xl text-sm hover:scale-105 transition" title="Toggle Dark/Light Mode">
+                        🌙
+                    </button>
+
+                    <a href="index.html#booking-section" class="hidden md:inline-block bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-xl shadow-sm transition">
+                        + List Your Offer
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner for Live Offer Wall -->
+    <section class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-flex items-center gap-2 bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-extrabold px-3.5 py-1.5 rounded-full mb-4">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                <span data-i18n="heroBadge">LIVE IN INDORE • 100% VERIFIED BRAND OFFERS</span>
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight" data-i18n="heroTitle">
+                आपके Area के <span class="text-amber-400">Live Discounts & Coupons</span>
+            </h1>
+            <p class="mt-3 text-slate-300 text-sm sm:text-base max-w-2xl mx-auto" data-i18n="heroSub">
+                Tea Cup, Xerox Sheet, Paper Bag या हमारे Digital Wall से सीधे Unique Coupon Code जनरेट करें और Shop या Coaching पर दिखाकर Instant Discount पाएं।
+            </p>
+
+            <!-- Quick Area Filter Chips -->
+            <div class="mt-6 flex flex-wrap justify-center gap-2">
+                <button onclick="quickArea('all')" class="area-chip bg-amber-500 text-slate-950 text-xs font-extrabold px-3.5 py-1.5 rounded-full transition">All Indore</button>
+                <button onclick="quickArea('Bhawarkua')" class="area-chip bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-3.5 py-1.5 rounded-full transition">📍 Bhawarkua</button>
+                <button onclick="quickArea('Vijay Nagar')" class="area-chip bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-3.5 py-1.5 rounded-full transition">📍 Vijay Nagar</button>
+                <button onclick="quickArea('Palasia')" class="area-chip bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-3.5 py-1.5 rounded-full transition">📍 Palasia</button>
+                <button onclick="quickArea('Rajwada')" class="area-chip bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-3.5 py-1.5 rounded-full transition">📍 Rajwada</button>
+            </div>
+
+            <!-- Search & Category Filter Bar -->
+            <div class="mt-6 max-w-4xl mx-auto bg-white dark:bg-slate-900 p-3 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-12 gap-3 text-slate-900 dark:text-white">
+                <div class="sm:col-span-6">
+                    <input type="text" id="searchInput" oninput="filterOffers()" placeholder="🔍 Search Brand, Cafe, Gym or Offer..." class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-semibold focus:bg-white dark:focus:bg-slate-700 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                </div>
+                <div class="sm:col-span-3">
+                    <select id="areaFilter" onchange="filterOffers()" class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-bold text-slate-700 dark:text-slate-200 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        <option value="all">📍 All Areas</option>
+                        <option value="Bhawarkua">Bhawarkua</option>
+                        <option value="Vijay Nagar">Vijay Nagar</option>
+                        <option value="Palasia">Palasia & Geeta Bhawan</option>
+                        <option value="Rajwada">Rajwada & Sarafa</option>
+                    </select>
+                </div>
+                <div class="sm:col-span-3">
+                    <select id="categoryFilter" onchange="filterOffers()" class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-bold text-slate-700 dark:text-slate-200 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        <option value="all">🏷️ All Categories</option>
+                        <option value="food">☕ Cafe & Food</option>
+                        <option value="education">📚 Coaching & Library</option>
+                        <option value="fitness">💪 Gym & Salon</option>
+                        <option value="retail">🛍️ Shopping & Repair</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Deal of the Day Banner with Live Countdown Timer -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-10">
+        <div class="bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-white dark:border-slate-800 flex flex-col lg:flex-row items-center justify-between gap-6 text-slate-950">
+            <div class="flex items-start gap-4">
+                <div class="w-14 h-14 bg-slate-950 text-amber-400 rounded-2xl flex items-center justify-center text-2xl font-extrabold shrink-0 shadow-md">
+                    👑
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="bg-slate-950 text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">Featured Deal of the Day</span>
+                        <span class="text-xs font-extrabold bg-white/70 px-2.5 py-0.5 rounded-full">📍 Bhawarkua</span>
+                        <span class="text-xs font-extrabold bg-rose-600 text-white px-2.5 py-0.5 rounded-full" id="dealCountdown">⏳ Ends in 05:42:19</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold mt-1.5">Chai & Code Cafe — Flat ₹100 OFF on Combo!</h2>
+                    <p class="text-xs sm:text-sm font-semibold text-slate-900/90 mt-1" data-i18n="featuredDesc">
+                        Tea Cup QR Campaign का Special Offer! नीचे क्लिक करके अपना Unique Code पाएं (केवल पहले 500 Customers के लिए)।
+                    </p>
+                </div>
+            </div>
+            <button onclick="openClaimModal('Chai & Code Cafe', 'FLAT ₹100 OFF on Coffee + Sandwich', 'CHAI')" class="w-full lg:w-auto bg-slate-950 hover:bg-slate-800 text-white font-extrabold px-6 py-4 rounded-2xl shadow-lg transition shrink-0 text-sm" data-i18n="unlockBtn">
+                🎁 Coupon Code Unlock करें →
+            </button>
+        </div>
+    </section>
+
+    <!-- Main Live Offers Grid -->
+    <section class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-6">
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+                <span data-i18n="activeHeading">Active Offers</span> (<span id="offerCount">6</span>)
+            </h3>
+            <span class="text-xs font-bold text-slate-500 dark:text-slate-400" data-i18n="validityNote">हर Coupon 48 Hours के लिए Valid है</span>
+        </div>
+
+        <div id="offersGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    </section>
+
+    <!-- B2B CTA Banner for Companies -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div class="bg-indigo-600 dark:bg-indigo-900/90 rounded-3xl p-8 sm:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl border border-indigo-500/30">
+            <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-200">For Businesses & Startups</span>
+                <h3 class="text-2xl sm:text-3xl font-extrabold mt-1" data-i18n="b2bTitle">क्या आप भी अपने Brand का Offer यहाँ दिखाना चाहते हैं?</h3>
+                <p class="text-indigo-100 text-sm mt-2 max-w-xl" data-i18n="b2bSub">
+                    जब आप Tea Cup, Paper Bag या Auto Hood पर अपना Ad बुक करते हैं, तो आपको इस Live Offer Wall पर Free Featuring और Lead Dashboard मिलता है।
+                </p>
+            </div>
+            <a href="index.html#booking-section" class="bg-white text-indigo-700 hover:bg-amber-400 hover:text-slate-950 font-extrabold px-6 py-4 rounded-2xl shadow-md transition shrink-0 text-sm" data-i18n="b2bBtn">
+                अपना Offer Campaign शुरू करें →
+            </a>
+        </div>
+    </section>
+
+    <!-- Instant Coupon Claim Modal -->
+    <div id="claimModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border-2 border-amber-400 relative text-slate-900 dark:text-white">
+            <button onclick="closeModal('claimModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 dark:hover:text-white font-bold text-lg">✕</button>
+            
+            <span class="bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 text-xs font-extrabold px-3 py-1 rounded-full">INSTANT Offer Verification</span>
+            <h3 id="modalBrandTitle" class="text-2xl font-extrabold mt-3">Brand Name</h3>
+            <p id="modalOfferDesc" class="text-sm font-bold text-indigo-600 dark:text-indigo-400 mt-1">Offer Details</p>
+
+            <!-- Step 1: Lead Capture Form -->
+            <form id="claimForm" onsubmit="generateUserCoupon(event)" class="mt-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">आपका पूरा नाम (Full Name) *</label>
+                    <input type="text" id="custName" required placeholder="Ex: Rohit Sharma" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-semibold focus:border-indigo-600 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">WhatsApp Mobile Number *</label>
+                    <input type="tel" id="custPhone" required pattern="[0-9]{10}" placeholder="10-digit mobile number" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-semibold focus:border-indigo-600 focus:outline-none">
+                </div>
+                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold py-3.5 rounded-xl shadow-md transition text-sm">
+                    Generate Unique Coupon Code 🎁
+                </button>
+            </form>
+
+            <!-- Step 2: Generated Coupon Display -->
+            <div id="couponSuccessBox" class="hidden mt-5 bg-emerald-50 dark:bg-emerald-950/60 border-2 border-emerald-400 rounded-2xl p-5 text-center">
+                <p class="text-xs font-bold text-emerald-800 dark:text-emerald-300 uppercase">🎉 Congrats! आपका Coupon Active है</p>
+                <div class="my-3 bg-white dark:bg-slate-900 border-2 border-dashed border-emerald-500 py-3 px-4 rounded-xl">
+                    <span id="finalCouponCode" class="text-2xl font-extrabold tracking-widest text-slate-900 dark:text-white">CHAI-4821</span>
+                </div>
+                <p class="text-xs text-slate-600 dark:text-slate-300">Counter पर यह Code दिखाएं। Validity: <strong>48 Hours</strong></p>
+                <div class="mt-4 flex gap-2 justify-center">
+                    <button onclick="copyCouponCode()" class="bg-slate-900 dark:bg-slate-800 text-white text-xs font-bold px-3.5 py-2 rounded-lg">📋 Copy Code</button>
+                    <a id="whatsappShareBtn" href="#" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg">📲 Save on WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Saved Coupons Modal -->
+    <div id="savedModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800 relative text-slate-900 dark:text-white">
+            <button onclick="closeModal('savedModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 dark:hover:text-white font-bold text-lg">✕</button>
+            <h3 class="text-xl font-extrabold">🎟️ My Claimed Coupons</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">आपने जो भी Coupons जनरेट किए हैं वे यहाँ सुरक्षित हैं:</p>
+            <div id="savedCouponsList" class="mt-4 space-y-3 max-h-72 overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <script>
+        // Bilingual Dictionary (Hinglish & English)
+        let currentLang = 'hinglish';
+        const i18nData = {
+            hinglish: {
+                heroBadge: "LIVE IN INDORE • 100% VERIFIED BRAND OFFERS",
+                heroTitle: 'आपके Area के <span class="text-amber-400">Live Discounts & Coupons</span>',
+                heroSub: "Tea Cup, Xerox Sheet, Paper Bag या हमारे Digital Wall से सीधे Unique Coupon Code जनरेट करें और Shop या Coaching पर दिखाकर Instant Discount पाएं।",
+                featuredDesc: "Tea Cup QR Campaign का Special Offer! नीचे क्लिक करके अपना Unique Code पाएं (केवल पहले 500 Customers के लिए)।",
+                unlockBtn: "🎁 Coupon Code Unlock करें →",
+                activeHeading: "Active Offers",
+                validityNote: "हर Coupon 48 Hours के लिए Valid है",
+                b2bTitle: "क्या आप भी अपने Brand का Offer यहाँ दिखाना चाहते हैं?",
+                b2bSub: "जब आप Tea Cup, Paper Bag या Auto Hood पर अपना Ad बुक करते हैं, तो आपको इस Live Offer Wall पर Free Featuring और Lead Dashboard मिलता है।",
+                b2bBtn: "अपना Offer Campaign शुरू करें →"
+            },
+            english: {
+                heroBadge: "LIVE IN INDORE • 100% VERIFIED BRAND OFFERS",
+                heroTitle: 'Exclusive <span class="text-amber-400">Live Discounts & Coupons</span> Near You',
+                heroSub: "Generate your unique coupon code directly from Tea Cups, Xerox Sheets, Paper Bags, or our Digital Wall and redeem instant discounts at partner stores.",
+                featuredDesc: "Special Tea Cup QR Campaign Offer! Click below to unlock your unique coupon code (Valid for the first 500 customers only).",
+                unlockBtn: "🎁 Unlock Coupon Code →",
+                activeHeading: "Active Offers",
+                validityNote: "Every coupon is valid for 48 Hours",
+                b2bTitle: "Want to feature your brand's offer on this wall?",
+                b2bSub: "Book an ad campaign on Tea Cups, Paper Bags, or Auto Hoods and get complimentary listing on our Live Offer Wall with real-time lead tracking.",
+                b2bBtn: "Launch Your Offer Campaign →"
+            }
+        };
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'hinglish' ? 'english' : 'hinglish';
+            document.getElementById('langToggleBtn').innerText = currentLang === 'hinglish' ? '🌐 Hinglish' : '🌐 English';
+            
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18nData[currentLang][key]) {
+                    el.innerHTML = i18nData[currentLang][key];
+                }
+            });
+            renderOffers(getFilteredOffers());
+        }
+
+        // Dark / Light Mode Logic
+        function toggleTheme() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            const isDark = html.classList.contains('dark');
+            document.getElementById('themeToggleBtn').innerText = isDark ? '☀️' : '🌙';
+            localStorage.setItem('instant_offer_theme', isDark ? 'dark' : 'light');
+        }
+
+        // Initialize Saved Theme
+        if (localStorage.getItem('instant_offer_theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+            document.getElementById('themeToggleBtn').innerText = '☀️';
+        }
+
+        // Sample Live Offers Database (Bilingual)
+        const liveOffers = [
+            {
+                id: 1,
+                brand: "Chai & Code Cafe",
+                category: "food",
+                area: "Bhawarkua",
+                medium: "☕ Tea Cup QR Ad",
+                discountBadge: "FLAT ₹100 OFF",
+                titleHi: "Coffee + Grilled Sandwich Combo पर ₹100 का सीधा Discount",
+                titleEn: "Flat ₹100 instant discount on Coffee + Grilled Sandwich Combo",
+                prefix: "CHAI",
+                claimed: 412,
+                totalLimit: 500,
+                featured: true
+            },
+            {
+                id: 2,
+                brand: "Apex IAS & MPPSC Academy",
+                category: "education",
+                area: "Vijay Nagar",
+                medium: "📄 Xerox Cover Sheet",
+                discountBadge: "FREE DEMO + ₹1500 OFF",
+                titleHi: "3 Days Free Demo Class और Foundation Batch फीस में ₹1,500 छूट",
+                titleEn: "3 Days Free Demo Classes + ₹1,500 scholarship on Foundation Batch",
+                prefix: "APEX",
+                claimed: 289,
+                totalLimit: 400,
+                featured: true
+            },
+            {
+                id: 3,
+                brand: "FitLife Unisex Gym",
+                category: "fitness",
+                area: "Palasia",
+                medium: "🛍️ Grocery Paper Bag",
+                discountBadge: "7-DAY FREE TRIAL",
+                titleHi: "7 Days Free Workout Trial + Personal Diet Chart बिल्कुल Free",
+                titleEn: "7-Day Free Workout Trial + Complimentary Personal Diet Chart",
+                prefix: "FIT7",
+                claimed: 176,
+                totalLimit: 300,
+                featured: false
+            },
+            {
+                id: 4,
+                brand: "Indori Poha & Jalebi Junction",
+                category: "food",
+                area: "Rajwada",
+                medium: "🍲 Food Cart Banner",
+                discountBadge: "BUY 1 GET 1 FREE",
+                titleHi: "सुबह 8 से 11 बजे तक Special Poha Plate के साथ Jalebi Free",
+                titleEn: "Get Free Jalebi with every Special Poha Plate from 8 AM to 11 AM",
+                prefix: "POHA",
+                claimed: 520,
+                totalLimit: 600,
+                featured: false
+            },
+            {
+                id: 5,
+                brand: "iCare Mobile Repair & Accessories",
+                category: "retail",
+                area: "Bhawarkua",
+                medium: "📄 Xerox Cover Sheet",
+                discountBadge: "FREE TEMPERED GLASS",
+                titleHi: "किसी भी Mobile Cover की खरीद पर Premium Tempered Glass Free",
+                titleEn: "Free Premium Tempered Glass on purchase of any Mobile Back Cover",
+                prefix: "MOBI",
+                claimed: 145,
+                totalLimit: 250,
+                featured: false
+            },
+            {
+                id: 6,
+                brand: "Focus Zone Self-Study Library",
+                category: "education",
+                area: "Bhawarkua",
+                medium: "☕ Tea Cup QR Ad",
+                discountBadge: "30% OFF 1st MONTH",
+                titleHi: "Full-Day AC Library सीट बुकिंग पर पहले महीने 30% Discount",
+                titleEn: "Flat 30% discount on your first month of Full-Day AC Library seat",
+                prefix: "LIB30",
+                claimed: 94,
+                totalLimit: 150,
+                featured: false
+            }
+        ];
+
+        let activePrefix = "OFFER";
+        let activeBrand = "";
+        let activeOfferTitle = "";
+        let savedCoupons = JSON.parse(localStorage.getItem('instant_offer_saved') || '[]');
+
+        function updateSavedBadge() {
+            document.getElementById('savedCountBadge').innerText = savedCoupons.length;
+        }
+
+        function renderOffers(list) {
+            const grid = document.getElementById('offersGrid');
+            document.getElementById('offerCount').innerText = list.length;
+            grid.innerHTML = '';
+
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500 dark:text-slate-400 font-bold">No offers found. Try another area or category!</div>`;
+                return;
+            }
+
+            list.forEach(offer => {
+                const percentClaimed = Math.min(100, Math.round((offer.claimed / offer.totalLimit) * 100));
+                const borderStyle = offer.featured 
+                    ? 'border-2 border-amber-400 shadow-md' 
+                    : 'border border-slate-200 dark:border-slate-800 shadow-sm';
+                const desc = currentLang === 'hinglish' ? offer.titleHi : offer.titleEn;
+                const claimBtnText = currentLang === 'hinglish' ? 'Coupon प्राप्त करें →' : 'Claim Coupon →';
+                const claimedLabel = currentLang === 'hinglish' ? `${offer.claimed} लोगों ने Claim किया` : `${offer.claimed} Claimed`;
+                const leftLabel = currentLang === 'hinglish' ? `${offer.totalLimit - offer.claimed} Left` : `${offer.totalLimit - offer.claimed} Left`;
+
+                const card = `
+                    <div class="coupon-card bg-white dark:bg-slate-900 rounded-3xl p-6 ${borderStyle} flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center gap-2 mb-3">
+                                <span class="text-[11px] font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded-lg">${offer.medium}</span>
+                                <span class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/70 px-2.5 py-1 rounded-lg">📍 ${offer.area}</span>
+                            </div>
+
+                            <div class="inline-block bg-amber-100 dark:bg-amber-500/20 text-amber-900 dark:text-amber-300 text-xs font-extrabold px-3 py-1 rounded-full mb-2">
+                                🎁 ${offer.discountBadge}
+                            </div>
+
+                            <h4 class="text-xl font-extrabold text-slate-900 dark:text-white">${offer.brand}</h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">${desc}</p>
+                        </div>
+
+                        <div class="mt-6">
+                            <!-- Progress bar of claimed coupons -->
+                            <div class="mb-4">
+                                <div class="flex justify-between text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">
+                                    <span>${claimedLabel}</span>
+                                    <span>${leftLabel}</span>
+                                </div>
+                                <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                                    <div class="bg-amber-500 h-full rounded-full" style="width: ${percentClaimed}%"></div>
+                                </div>
+                            </div>
+
+                            <div class="coupon-divider pt-4 flex items-center justify-between">
+                                <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">● Live Now</span>
+                                <button onclick="openClaimModal('${offer.brand}', '${desc}', '${offer.prefix}')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl transition shadow-sm">
+                                    ${claimBtnText}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += card;
+            });
+        }
+
+        function getFilteredOffers() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const area = document.getElementById('areaFilter').value;
+            const category = document.getElementById('categoryFilter').value;
+
+            return liveOffers.filter(item => {
+                const matchSearch = item.brand.toLowerCase().includes(search) || 
+                                    item.titleHi.toLowerCase().includes(search) || 
+                                    item.titleEn.toLowerCase().includes(search);
+                const matchArea = area === 'all' || item.area === area;
+                const matchCat = category === 'all' || item.category === category;
+                return matchSearch && matchArea && matchCat;
+            });
+        }
+
+        function filterOffers() {
+            renderOffers(getFilteredOffers());
+        }
+
+        function quickArea(areaName) {
+            document.getElementById('areaFilter').value = areaName;
+            document.querySelectorAll('.area-chip').forEach(btn => {
+                btn.classList.remove('bg-amber-500', 'text-slate-950');
+                btn.classList.add('bg-white/10', 'text-white');
+            });
+            event.target.classList.remove('bg-white/10', 'text-white');
+            event.target.classList.add('bg-amber-500', 'text-slate-950');
+            filterOffers();
+        }
+
+        function openClaimModal(brand, title, prefix) {
+            activePrefix = prefix;
+            activeBrand = brand;
+            activeOfferTitle = title;
+            document.getElementById('modalBrandTitle').innerText = brand;
+            document.getElementById('modalOfferDesc').innerText = title;
+            document.getElementById('claimForm').classList.remove('hidden');
+            document.getElementById('couponSuccessBox').classList.add('hidden');
+            document.getElementById('claimModal').classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function generateUserCoupon(e) {
+            e.preventDefault();
+            const custName = document.getElementById('custName').value;
+            const randomDigits = Math.floor(1000 + Math.random() * 9000);
+            const code = `${activePrefix}-${randomDigits}`;
+            
+            document.getElementById('finalCouponCode').innerText = code;
+            document.getElementById('claimForm').classList.add('hidden');
+            document.getElementById('couponSuccessBox').classList.remove('hidden');
+
+            // WhatsApp Share URL
+            const waText = encodeURIComponent(`⚡ INSTANT Offer Coupon\nBrand: ${activeBrand}\nOffer: ${activeOfferTitle}\nCoupon Code: *${code}*\nName: ${custName}`);
+            document.getElementById('whatsappShareBtn').href = `https://wa.me/?text=${waText}`;
+
+            // Save to LocalStorage
+            savedCoupons.unshift({
+                brand: activeBrand,
+                offer: activeOfferTitle,
+                code: code,
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            });
+            localStorage.setItem('instant_offer_saved', JSON.stringify(savedCoupons));
+            updateSavedBadge();
+        }
+
+        function copyCouponCode() {
+            const codeText = document.getElementById('finalCouponCode').innerText;
+            navigator.clipboard.writeText(codeText);
+            const btn = event.target;
+            btn.innerText = '✅ Copied!';
+            setTimeout(() => btn.innerText = '📋 Copy Code', 2000);
+        }
+
+        function openSavedModal() {
+            const listEl = document.getElementById('savedCouponsList');
+            if (savedCoupons.length === 0) {
+                listEl.innerHTML = `<p class="text-sm text-slate-400 text-center py-6">अभी तक कोई Coupon Claim नहीं किया गया है।</p>`;
+            } else {
+                listEl.innerHTML = savedCoupons.map(c => `
+                    <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex justify-between items-center">
+                        <div>
+                            <p class="font-extrabold text-sm">${c.brand}</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">${c.offer}</p>
+                        </div>
+                        <span class="bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 font-extrabold text-xs px-3 py-1.5 rounded-lg border border-amber-300 dark:border-amber-600">
+                            ${c.code}
+                        </span>
+                    </div>
+                `).join('');
+            }
+            document.getElementById('savedModal').classList.remove('hidden');
+        }
+
+        // Live Deal Countdown Timer
+        let secondsLeft = 5 * 3600 + 42 * 60 + 19;
+        setInterval(() => {
+            if (secondsLeft <= 0) return;
+            secondsLeft--;
+            const h = String(Math.floor(secondsLeft / 3600)).padStart(2, '0');
+            const m = String(Math.floor((secondsLeft % 3600) / 60)).padStart(2, '0');
+            const s = String(secondsLeft % 60).padStart(2, '0');
+            document.getElementById('dealCountdown').innerText = `⏳ Ends in ${h}:${m}:${s}`;
+        }, 1000);
+
+        // Initial Render
+        updateSavedBadge();
+        renderOffers(liveOffers);
+    </script>
+</body>
+</html>
